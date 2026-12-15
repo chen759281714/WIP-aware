@@ -35,8 +35,8 @@ SELECTED_INSTANCES = None  # 可指定不含扩展名的实例名称，或以 .j
 EXPECTED_INSTANCE_COUNT = 96
 SEEDS = list(range(10, 20))
 FE_MAX = 40000
-# 从算法模块已冻结的默认配置中解析参数，不重复定义参数值。
-PROPOSED_PARAMS = None  # None 表示沿用 get_default_full_parameters() 对应的默认配置；也可显式指定覆盖参数字典
+# 历史分析专用，默认采用删除前的冻结参数。
+PROPOSED_PARAMS = None
 USE_MULTIPROCESSING = True
 MAX_WORKERS = 60
 RESULTS_DIR = "experiments/results/formal_comparison"
@@ -66,7 +66,8 @@ FIELDS = ("pm_specialized_kind", "ps_specialized_kind",
           "pm_archive_guidance_enabled", "ps_archive_guidance_enabled")
 # 外部算法扩展时需注册模块、类、参数、身份和源码文件，
 # 并提供满足相同运行、回调与档案接口约定的适配器。
-REGISTRY = {
+# 仅用于验证历史文件的身份，禁止据此导入或调度。
+HISTORICAL_IDENTITIES = {
     "full": ("wip_graph_dual_population", "WIPGraphDualPopulation", "HLNS_FULL", ("MGS", "HLNS", True, False)),
     "wo_mgs": ("wip_graph_dual_population_wo_mgs", "WIPGraphDualPopulationWithoutMGS", "HLNS_WO_MGS", ("BasicMutation", "HLNS", True, False)),
     "wo_hlns": ("wip_graph_dual_population_wo_hlns", "WIPGraphDualPopulationWithoutHLNS", "HLNS_WO_HLNS", ("MGS", "BasicMutation", True, False)),
@@ -74,13 +75,19 @@ REGISTRY = {
 }
 
 
-LEGACY_ALGORITHMS = frozenset(REGISTRY)
-REGISTRY.update({
+LEGACY_ALGORITHMS = frozenset(HISTORICAL_IDENTITIES)
+HISTORICAL_HASHES = {
+    "src/algorithms/wip_graph_dual_population.py": "c24d2b5b3e8c986d789f09048da28dfdc4431b797a11704af3360ff147bf6383",
+    "src/algorithms/wip_graph_dual_population_wo_ac.py": "6fa2e81ceccd670ae75662a55ca09f574155cce25a22635ab03039e080c01194",
+    "src/algorithms/wip_graph_dual_population_wo_hlns.py": "eea41234ad6cb0782acf58f01a21ee652ce973bddb93ae24b97670db8e9d1497",
+    "src/algorithms/wip_graph_dual_population_wo_mgs.py": "c845ea0e0947790eae1e5c5de74b890a2bbd858f279206e05790d3208179be10"
+}
+REGISTRY = {
     "nsga2": ("nsga2","NSGAII","NSGA_II",()),
     "moead": ("moead","MOEAD","MOEAD",()),
     "spea2": ("spea2","SPEA2","SPEA2",()),
     "mpmoga": ("mpmoga","MPMOGA","MPMOGA",()),
-})
+}
 
 
 # 启动时只读保存源码哈希，防止长期运行的工作进程将磁盘上的新哈希
@@ -233,9 +240,10 @@ def checkpoints(fe, interval):
 def setup():
     run_algs = list(SELECTED_ALGORITHMS)
     analysis_algs = list(ANALYSIS_ALGORITHMS if ANALYSIS_ALGORITHMS is not None else run_algs)
-    for values in (run_algs, analysis_algs):
+    for values, allowed in ((run_algs, REGISTRY.keys()),
+                            (analysis_algs, REGISTRY.keys() | LEGACY_ALGORITHMS)):
         unique(values, "algorithms")
-        if any(a not in REGISTRY for a in values):
+        if set(values) - allowed:
             raise ValueError("Unknown algorithm registry key")
     unique(SEEDS, "seeds")
     if any(type(s) is not int or s < 0 for s in SEEDS):
@@ -264,13 +272,7 @@ def setup():
     for n in names:
         dimensions(n)
         validate_instance(directory/f"{n}.json")
-    # 解析分析配置时也不导入优化器，
-    # 仅提取已冻结的字面量配置字典，避免重复手写参数值。
-    import ast
-    tree = ast.parse((ROOT/"src/algorithms/wip_graph_dual_population.py").read_text())
-    node = next(n for n in tree.body if isinstance(n, ast.Assign)
-                and any(isinstance(t, ast.Name) and t.id == "DEFAULT_FULL_PARAMETERS" for t in n.targets))
-    params = ast.literal_eval(node.value.args[0])
+    params = dict(N=10, p_mut=0.35, rho=0.95, T_coop=3)
     params.update(PROPOSED_PARAMS or {})
     if params.get("N_A") is None:
         params["N_A"] = 2*params["N"]
@@ -291,7 +293,7 @@ def setup():
             "fe_max": FE_MAX, "checkpoints": checks, "run_algorithms": run_algs,
             "analysis_algorithms": analysis_algs, "hash_seed": HASH_SEED,
             "execution": {"multiprocessing": USE_MULTIPROCESSING, "max_workers": MAX_WORKERS},
-            "registry": {a: REGISTRY[a] for a in set(run_algs+analysis_algs)}}
+            "registry": {a: REGISTRY[a] for a in set(run_algs+analysis_algs) if a in REGISTRY}}
 
 
 def tasks(config, algorithms):
@@ -302,11 +304,11 @@ def tasks(config, algorithms):
 def source_identity(task, config):
     if task["algorithm"] not in LEGACY_ALGORITHMS:
         return external_identity(task, config)
-    module, cls, variant, mechanisms = config["registry"][task["algorithm"]]
+    module, cls, variant, mechanisms = HISTORICAL_IDENTITIES[task["algorithm"]]
     sources = {"src/algorithms/wip_graph_dual_population.py", f"src/algorithms/{module}.py"}
     sources.update(str(p.relative_to(ROOT)) for p in (ROOT/"src/solution").glob("*.py"))
-    hashes = {p: file_hash(ROOT/p) for p in sorted(sources)}
-    if any(STARTUP_SOURCE_HASHES.get(p) != h for p,h in hashes.items()):
+    hashes = {p: HISTORICAL_HASHES[p] if p in HISTORICAL_HASHES else file_hash(ROOT/p) for p in sorted(sources)}
+    if any(HISTORICAL_HASHES.get(p, STARTUP_SOURCE_HASHES.get(p)) != h for p,h in hashes.items()):
         raise ValueError("Optimizer source changed after runner startup; restart before proceeding")
     return {"schema": SCHEMA, **task, "class": f"src.algorithms.{module}.{cls}",
             "variant": variant, "mechanisms": dict(zip(FIELDS, mechanisms)),
@@ -377,54 +379,9 @@ def load_record(task, config):
 
 
 def run_task(task, config):
-    """工作进程将错误转为可序列化的普通数据返回，不向主进程传播自定义异常。"""
-    if task["algorithm"] not in LEGACY_ALGORITHMS:
-        return run_external_task(task, config)
-    try:
-        if os.environ.get("PYTHONHASHSEED") != config["hash_seed"]:
-            raise RuntimeError("Restart interpreter with PYTHONHASHSEED=0")
-        path = raw_path(task, config)
-        if path.exists():
-            raise FileExistsError(f"Refusing overwrite: {path}")
-        identity = source_identity(task, config)
-        module, clsname, variant, _ = config["registry"][task["algorithm"]]
-        cls = getattr(importlib.import_module("src.algorithms."+module), clsname)
-        data = validate_instance(Path(config["instance_dir"])/f"{task['instance']}.json")
-        kwargs = dict(identity["parameters"])
-        if task["algorithm"] == "full":
-            kwargs["variant"] = variant
-        started = time.perf_counter()
-        engine = cls(data["operations"], data["buffers"], **kwargs)
-        if engine.algorithm_variant != variant or any(getattr(engine,k) != v for k,v in identity["mechanisms"].items()):
-            raise ValueError("Constructed wrong mechanism/class")
-        actual_parameters = {k: getattr(engine,k) for k in identity["parameters"] if k != "seed"}
-        actual_parameters["seed"] = task["seed"]  # 私有随机数生成器由该构造参数初始化
-        snapshots = []
-        checks = set(identity["checkpoints"])
-        def observe(state):
-            if state.n_evaluations in checks:
-                snapshots.append({"fe": state.n_evaluations, "archive_size": len(state.A),
-                                  "archive": [[x.makespan,x.shortage] for x in state.A]})
-        archive = engine.run(diagnostic_callback=observe if checks else None)
-        if identity != source_identity(task, config):
-            raise ValueError("Source changed during optimization")
-        diagnostics = {k: engine.diagnostics[k] for k in ("algorithm_variant", *FIELDS,
-                        "pm_moves", "ps_moves", "cooperation", "shortage_diagnosis", "source_generated")}
-        diagnostics["hlns"] = engine.hlns_statistics
-        record = {"identity": identity, "fingerprint": digest(identity), "actual_fe": engine.n_evaluations,
-                  "algorithm_variant": engine.algorithm_variant, "mechanisms": identity["mechanisms"],
-                  "actual_parameters": actual_parameters,
-                  "runtime_seconds": time.perf_counter()-started, "completed_utc": utc(),
-                  "final_archive": [[x.makespan,x.shortage] for x in archive], "archive_size": len(archive),
-                  "convergence": snapshots, "diagnostics": diagnostics,
-                  "runtime_environment": {"python": sys.version, "platform": sys.platform},
-                  "runner_source_sha256": file_hash(__file__)}
-        record["payload_sha256"] = digest(record)
-        validate_record(record, identity)
-        atomic_json(path, record)
-        return {**task, "status": "completed"}
-    except Exception:
-        return {**task, "status": "failed", "error": traceback.format_exc()}
+    if task["algorithm"] not in REGISTRY:
+        raise ValueError("旧算法仅支持历史结果分析")
+    return run_external_task(task, config)
 
 
 @contextmanager
@@ -444,6 +401,8 @@ def run_lock(root):
 
 
 def run_mode(config):
+    if set(config["run_algorithms"]) - REGISTRY.keys():
+        raise ValueError("运行集合含已退役或未注册算法")
     root = Path(config["output"])
     with run_lock(root):
         batch = tasks(config, config["run_algorithms"])
@@ -719,6 +678,8 @@ def validate_external_record(r,identity):
 
 def run_external_task(task,config):
     """外部算法仅适配运行/记录接口，不调用Full专用诊断。"""
+    if task['algorithm'] not in REGISTRY:
+        raise ValueError("历史身份不能作为外部算法执行")
     try:
         if os.environ.get('PYTHONHASHSEED')!=config['hash_seed']: raise RuntimeError('需要PYTHONHASHSEED=0')
         path=raw_path(task,config)

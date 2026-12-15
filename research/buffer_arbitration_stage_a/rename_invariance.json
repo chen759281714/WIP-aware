@@ -1,0 +1,5608 @@
+{
+  "benchmark": {
+    "WIPHFSP_S1_P1_B1_M": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          1060,
+          742.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J26",
+            0
+          ],
+          "before": [
+            "S1_M1",
+            361,
+            462,
+            499
+          ],
+          "after": [
+            "S1_M1",
+            361,
+            462,
+            561
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1034,
+          629.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1029,
+          750.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1004,
+          640.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1034,
+          629.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1029,
+          750.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S1_P1_B1_S": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": true,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          1339,
+          342.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J14",
+            0
+          ],
+          "before": [
+            "S1_M1",
+            393,
+            428,
+            438
+          ],
+          "after": [
+            "S1_M1",
+            393,
+            428,
+            443
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1339,
+          269.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1339,
+          294.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1339,
+          287.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1339,
+          269.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1339,
+          294.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S1_P1_B1_trade": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          1085,
+          781.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J10",
+            0
+          ],
+          "before": [
+            "S1_M2",
+            221,
+            268,
+            317
+          ],
+          "after": [
+            "S1_M2",
+            221,
+            268,
+            340
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1067,
+          464.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S1_M3": "S4_M1",
+          "S2_M1": "S3_M2",
+          "S2_M2": "S3_M1",
+          "S2_M3": "S2_M3",
+          "S3_M1": "S2_M2",
+          "S3_M2": "S2_M1",
+          "S4_M1": "S1_M3",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1078,
+          487.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1067,
+          464.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1067,
+          464.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1078,
+          487.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S1_P3_B3_M": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1166,
+          5100.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1166,
+          5100.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1166,
+          5100.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1166,
+          5100.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1166,
+          5100.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1166,
+          5100.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S1_P3_B3_S": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1298,
+          3559.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1298,
+          3559.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1298,
+          3559.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1298,
+          3559.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1298,
+          3559.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1298,
+          3559.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S1_P3_B3_trade": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1199,
+          3892.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1199,
+          3892.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S4_M3",
+          "S1_M2": "S4_M2",
+          "S2_M1": "S4_M1",
+          "S2_M2": "S3_M2",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S2_M3",
+          "S3_M2": "S2_M2",
+          "S4_M1": "S2_M1",
+          "S4_M2": "S1_M2",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1199,
+          3892.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1199,
+          3892.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1199,
+          3892.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1199,
+          3892.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S4_P2_B2_M": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          2040,
+          9068.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J31",
+            0
+          ],
+          "before": [
+            "S1_M3",
+            326,
+            402,
+            441
+          ],
+          "after": [
+            "S1_M3",
+            326,
+            402,
+            420
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1997,
+          8397.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2050,
+          8143.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1988,
+          8408.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          1997,
+          8397.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2050,
+          8143.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S4_P2_B2_S": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          2101,
+          7612.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J50",
+            1
+          ],
+          "before": [
+            "S2_M3",
+            268,
+            375,
+            375
+          ],
+          "after": [
+            "S2_M3",
+            376,
+            483,
+            483
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2070,
+          7205.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2052,
+          7246.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2079,
+          6863.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2070,
+          7205.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2052,
+          7246.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S4_P2_B2_trade": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2029,
+          8113.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2029,
+          8113.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S3_M1": "S4_M1",
+          "S3_M2": "S3_M2",
+          "S4_M1": "S3_M1",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2029,
+          8113.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2029,
+          8113.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2029,
+          8113.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2029,
+          8113.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S4_P3_B1_M": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          2196,
+          4148.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J51",
+            0
+          ],
+          "before": [
+            "S1_M1",
+            126,
+            220,
+            286
+          ],
+          "after": [
+            "S1_M1",
+            126,
+            220,
+            421
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2263,
+          3513.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2152,
+          3496.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2045,
+          3175.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2263,
+          3513.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2152,
+          3496.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S4_P3_B1_S": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          2446,
+          2687.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J6",
+            0
+          ],
+          "before": [
+            "S1_M4",
+            138,
+            230,
+            350
+          ],
+          "after": [
+            "S1_M4",
+            138,
+            230,
+            292
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2257,
+          2377.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2309,
+          2822.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2145,
+          1981.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2257,
+          2377.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2309,
+          2822.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S4_P3_B1_trade": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          2122,
+          3003.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J49",
+            0
+          ],
+          "before": [
+            "S1_M1",
+            111,
+            194,
+            206
+          ],
+          "after": [
+            "S1_M1",
+            111,
+            194,
+            223
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2158,
+          2662.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S6_M3",
+          "S1_M2": "S6_M2",
+          "S1_M3": "S6_M1",
+          "S1_M4": "S5_M2",
+          "S2_M1": "S5_M1",
+          "S2_M2": "S4_M3",
+          "S2_M3": "S4_M2",
+          "S2_M4": "S4_M1",
+          "S3_M1": "S3_M4",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M2",
+          "S3_M4": "S3_M1",
+          "S4_M1": "S2_M4",
+          "S4_M2": "S2_M3",
+          "S4_M3": "S2_M2",
+          "S5_M1": "S2_M1",
+          "S5_M2": "S1_M4",
+          "S6_M1": "S1_M3",
+          "S6_M2": "S1_M2",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2083,
+          2051.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2092,
+          2354.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2158,
+          2662.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          2083,
+          2051.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S8_P3_B2_M": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          3672,
+          22293.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J95",
+            0
+          ],
+          "before": [
+            "S1_M5",
+            171,
+            259,
+            537
+          ],
+          "after": [
+            "S1_M5",
+            171,
+            259,
+            274
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3388,
+          17653.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3309,
+          14957.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3255,
+          12570.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3388,
+          17653.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3309,
+          14957.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S8_P3_B2_S": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          3414,
+          12373.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J105",
+            0
+          ],
+          "before": [
+            "S1_M3",
+            157,
+            257,
+            270
+          ],
+          "after": [
+            "S1_M3",
+            157,
+            257,
+            273
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3386,
+          13758.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3476,
+          12847.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3503,
+          11753.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3386,
+          13758.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3476,
+          12847.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S8_P3_B2_trade": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          3498,
+          14251.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J72",
+            0
+          ],
+          "before": [
+            "S1_M3",
+            142,
+            240,
+            242
+          ],
+          "after": [
+            "S1_M3",
+            142,
+            240,
+            240
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3278,
+          10566.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S8_M3",
+          "S1_M2": "S8_M2",
+          "S1_M3": "S8_M1",
+          "S1_M4": "S7_M4",
+          "S1_M5": "S7_M3",
+          "S2_M1": "S7_M2",
+          "S2_M2": "S7_M1",
+          "S2_M3": "S6_M3",
+          "S2_M4": "S6_M2",
+          "S3_M1": "S6_M1",
+          "S3_M2": "S5_M4",
+          "S3_M3": "S5_M3",
+          "S3_M4": "S5_M2",
+          "S4_M1": "S5_M1",
+          "S4_M2": "S4_M5",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M3",
+          "S4_M5": "S4_M2",
+          "S5_M1": "S4_M1",
+          "S5_M2": "S3_M4",
+          "S5_M3": "S3_M3",
+          "S5_M4": "S3_M2",
+          "S6_M1": "S3_M1",
+          "S6_M2": "S2_M4",
+          "S6_M3": "S2_M3",
+          "S7_M1": "S2_M2",
+          "S7_M2": "S2_M1",
+          "S7_M3": "S1_M5",
+          "S7_M4": "S1_M4",
+          "S8_M1": "S1_M3",
+          "S8_M2": "S1_M2",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3375,
+          14769.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3276,
+          12362.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3278,
+          10566.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S1_M5",
+          "S1_M5": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S2_M4",
+          "S2_M4": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S4_M5",
+          "S4_M5": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S5_M4",
+          "S5_M4": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3375,
+          14769.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S8_P4_B3_M": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          3596,
+          15674.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J85",
+            0
+          ],
+          "before": [
+            "S1_M4",
+            408,
+            492,
+            521
+          ],
+          "after": [
+            "S1_M4",
+            408,
+            492,
+            501
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3547,
+          14031.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3470,
+          13198.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3486,
+          13499.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3547,
+          14031.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3470,
+          13198.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S8_P4_B3_S": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          3559,
+          9193.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J56",
+            0
+          ],
+          "before": [
+            "S1_M1",
+            705,
+            777,
+            797
+          ],
+          "after": [
+            "S1_M1",
+            705,
+            777,
+            828
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3592,
+          9462.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3584,
+          9213.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3683,
+          9529.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3592,
+          9462.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3584,
+          9213.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "WIPHFSP_S8_P4_B3_trade": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": false,
+          "shortage": false,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          3838,
+          9474.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "J1",
+            0
+          ],
+          "before": [
+            "S1_M1",
+            515,
+            562,
+            568
+          ],
+          "after": [
+            "S1_M1",
+            515,
+            562,
+            616
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3648,
+          9594.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S8_M4",
+          "S1_M2": "S8_M3",
+          "S1_M3": "S8_M2",
+          "S1_M4": "S8_M1",
+          "S2_M1": "S7_M4",
+          "S2_M2": "S7_M3",
+          "S2_M3": "S7_M2",
+          "S3_M1": "S7_M1",
+          "S3_M2": "S6_M3",
+          "S3_M3": "S6_M2",
+          "S3_M4": "S6_M1",
+          "S4_M1": "S5_M3",
+          "S4_M2": "S5_M2",
+          "S4_M3": "S5_M1",
+          "S4_M4": "S4_M4",
+          "S5_M1": "S4_M3",
+          "S5_M2": "S4_M2",
+          "S5_M3": "S4_M1",
+          "S6_M1": "S3_M4",
+          "S6_M2": "S3_M3",
+          "S6_M3": "S3_M2",
+          "S7_M1": "S3_M1",
+          "S7_M2": "S2_M3",
+          "S7_M3": "S2_M2",
+          "S7_M4": "S2_M1",
+          "S8_M1": "S1_M4",
+          "S8_M2": "S1_M3",
+          "S8_M3": "S1_M2",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3634,
+          9776.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3593,
+          9870.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3648,
+          9594.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "S1_M1": "S1_M2",
+          "S1_M2": "S1_M3",
+          "S1_M3": "S1_M4",
+          "S1_M4": "S2_M1",
+          "S2_M1": "S2_M2",
+          "S2_M2": "S2_M3",
+          "S2_M3": "S3_M1",
+          "S3_M1": "S3_M2",
+          "S3_M2": "S3_M3",
+          "S3_M3": "S3_M4",
+          "S3_M4": "S4_M1",
+          "S4_M1": "S4_M2",
+          "S4_M2": "S4_M3",
+          "S4_M3": "S4_M4",
+          "S4_M4": "S5_M1",
+          "S5_M1": "S5_M2",
+          "S5_M2": "S5_M3",
+          "S5_M3": "S6_M1",
+          "S6_M1": "S6_M2",
+          "S6_M2": "S6_M3",
+          "S6_M3": "S7_M1",
+          "S7_M1": "S7_M2",
+          "S7_M2": "S7_M3",
+          "S7_M3": "S7_M4",
+          "S7_M4": "S8_M1",
+          "S8_M1": "S8_M2",
+          "S8_M2": "S8_M3",
+          "S8_M3": "S8_M4",
+          "S8_M4": "S1_M1"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          3634,
+          9776.0
+        ],
+        "first_changed_op": null
+      }
+    ]
+  },
+  "mechanism": {
+    "different_arrivals": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "U01": "V0",
+          "U02": "U08",
+          "U03": "U07",
+          "U04": "U05",
+          "U05": "U04",
+          "U07": "U03",
+          "U08": "U02",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": true,
+          "shortage": true,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "E",
+            0
+          ],
+          "before": [
+            "U05",
+            0,
+            6,
+            13
+          ],
+          "after": [
+            "U05",
+            0,
+            6,
+            11
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "U01": "V0",
+          "U02": "U08",
+          "U03": "U07",
+          "U04": "U05",
+          "U05": "U04",
+          "U07": "U03",
+          "U08": "U02",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "U01": "V0",
+          "U02": "U08",
+          "U03": "U07",
+          "U04": "U05",
+          "U05": "U04",
+          "U07": "U03",
+          "U08": "U02",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U04",
+          "U04": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U04",
+          "U04": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U04",
+          "U04": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "fifo_tie": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "U00": "V0",
+          "U01": "U08",
+          "U02": "U07",
+          "U03": "U05",
+          "U05": "U03",
+          "U07": "U02",
+          "U08": "U01",
+          "V0": "U00"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": true,
+          "shortage": true,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "E",
+            0
+          ],
+          "before": [
+            "U05",
+            0,
+            4,
+            13
+          ],
+          "after": [
+            "U05",
+            0,
+            4,
+            11
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "U00": "V0",
+          "U01": "U08",
+          "U02": "U07",
+          "U03": "U05",
+          "U05": "U03",
+          "U07": "U02",
+          "U08": "U01",
+          "V0": "U00"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "U00": "V0",
+          "U01": "U08",
+          "U02": "U07",
+          "U03": "U05",
+          "U05": "U03",
+          "U07": "U02",
+          "U08": "U01",
+          "V0": "U00"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "U00": "U01",
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U00"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "U00": "U01",
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U00"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "U00": "U01",
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U00"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          17,
+          1.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "same_tick": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "U01": "V1",
+          "U02": "V0",
+          "U03": "U08",
+          "U04": "U07",
+          "U05": "U05",
+          "U07": "U04",
+          "U08": "U03",
+          "V0": "U02",
+          "V1": "U01"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": true,
+          "shortage": true,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          13,
+          1.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "C",
+            1
+          ],
+          "before": [
+            "V1",
+            10,
+            11,
+            11
+          ],
+          "after": [
+            "V1",
+            11,
+            12,
+            12
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "U01": "V1",
+          "U02": "V0",
+          "U03": "U08",
+          "U04": "U07",
+          "U05": "U05",
+          "U07": "U04",
+          "U08": "U03",
+          "V0": "U02",
+          "V1": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          13,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "U01": "V1",
+          "U02": "V0",
+          "U03": "U08",
+          "U04": "U07",
+          "U05": "U05",
+          "U07": "U04",
+          "U08": "U03",
+          "V0": "U02",
+          "V1": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          13,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U04",
+          "U04": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "V1",
+          "V1": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          13,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U04",
+          "U04": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "V1",
+          "V1": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          13,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U04",
+          "U04": "U05",
+          "U05": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "V1",
+          "V1": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          13,
+          1.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "independent_buffers": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "M0": "V",
+          "M1": "U",
+          "U": "M1",
+          "V": "M0"
+        },
+        "same": {
+          "rows": false,
+          "trace": false,
+          "triggers": false,
+          "admissions": false,
+          "makespan": true,
+          "shortage": true,
+          "graph": false,
+          "event_order": false
+        },
+        "point": [
+          162,
+          6.0
+        ],
+        "first_changed_op": {
+          "op": [
+            "C",
+            1
+          ],
+          "before": [
+            "M0",
+            3,
+            4,
+            22
+          ],
+          "after": [
+            "M0",
+            3,
+            4,
+            42
+          ]
+        }
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "M0": "V",
+          "M1": "U",
+          "U": "M1",
+          "V": "M0"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          162,
+          5.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "M0": "V",
+          "M1": "U",
+          "U": "M1",
+          "V": "M0"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          162,
+          5.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "M0": "M1",
+          "M1": "U",
+          "U": "V",
+          "V": "M0"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          162,
+          6.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "M0": "M1",
+          "M1": "U",
+          "U": "V",
+          "V": "M0"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          162,
+          5.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "M0": "M1",
+          "M1": "U",
+          "U": "V",
+          "V": "M0"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          162,
+          5.0
+        ],
+        "first_changed_op": null
+      }
+    ],
+    "single_waiter": [
+      {
+        "rule": "reverse",
+        "policy": "P0",
+        "mapping": {
+          "U01": "V0",
+          "U02": "U08",
+          "U03": "U07",
+          "U07": "U03",
+          "U08": "U02",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          15,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P1",
+        "mapping": {
+          "U01": "V0",
+          "U02": "U08",
+          "U03": "U07",
+          "U07": "U03",
+          "U08": "U02",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          15,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "reverse",
+        "policy": "P2",
+        "mapping": {
+          "U01": "V0",
+          "U02": "U08",
+          "U03": "U07",
+          "U07": "U03",
+          "U08": "U02",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          15,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P0",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          15,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P1",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          15,
+          1.0
+        ],
+        "first_changed_op": null
+      },
+      {
+        "rule": "cyclic",
+        "policy": "P2",
+        "mapping": {
+          "U01": "U02",
+          "U02": "U03",
+          "U03": "U07",
+          "U07": "U08",
+          "U08": "V0",
+          "V0": "U01"
+        },
+        "same": {
+          "rows": true,
+          "trace": true,
+          "triggers": true,
+          "admissions": true,
+          "makespan": true,
+          "shortage": true,
+          "graph": true,
+          "event_order": true
+        },
+        "point": [
+          15,
+          1.0
+        ],
+        "first_changed_op": null
+      }
+    ]
+  }
+}

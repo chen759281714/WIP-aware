@@ -1,0 +1,64 @@
+ .DS_Store                                          |  Bin 8196 -> 8196 bytes
+ data/.DS_Store                                     |  Bin 6148 -> 6148 bytes
+ data/benchmark_candidates/.DS_Store                |  Bin 6148 -> 6148 bytes
+ data/final_benchmark/.DS_Store                     |  Bin 6148 -> 6148 bytes
+ experiments/.DS_Store                              |  Bin 6148 -> 6148 bytes
+ .../diagnostics/accepted_move_h_drift_audit.py     |  715 ------------
+ experiments/diagnostics/action_event_bridge.py     |  668 -----------
+ .../diagnostics/coupled_reoptimization_audit.py    |  673 -----------
+ .../diagnostics/diagnosis_subproblem_viability.py  |  686 -----------
+ experiments/diagnostics/shortage_sensitivity.py    |  947 ----------------
+ experiments/results/.DS_Store                      |  Bin 6148 -> 6148 bytes
+ .../results/formal_comparison/analysis/latest.json |    4 +-
+ experiments/results/taguchi_tuning/.DS_Store       |  Bin 6148 -> 6148 bytes
+ experiments/run_fe_convergence.py                  |  501 --------
+ experiments/run_formal_comparison.py               |   95 +-
+ experiments/run_pre_ablation.py                    |  741 ------------
+ experiments/run_taguchi_tuning.py                  |  252 +---
+ .../tests/test_accepted_move_h_drift_audit.py      |  164 ---
+ .../tests/test_coupled_reoptimization_audit.py     |  255 -----
+ experiments/validate_ablation_variants.py          |   91 --
+ .../validate_wip_graph_dual_population_behavior.py |  366 ------
+ results/.DS_Store                                  |  Bin 6148 -> 6148 bytes
+ src/.DS_Store                                      |  Bin 6148 -> 6148 bytes
+ src/algorithms/wip_graph_dual_population.py        | 1198 --------------------
+ src/algorithms/wip_graph_dual_population_wo_ac.py  |   19 -
+ .../wip_graph_dual_population_wo_hlns.py           |   22 -
+ src/algorithms/wip_graph_dual_population_wo_mgs.py |   22 -
+ tests/benchmark_hlns_optimizations.py              |  195 ----
+ tests/hlns_test_support.py                         |   92 --
+ tests/performance_decoder_equivalence.py           |   15 +-
+ tests/performance_distance_equivalence.py          |   52 -
+ tests/performance_sis_equivalence.py               |   65 --
+ tests/performance_trajectory_regression.py         |  246 ----
+ tests/test_action_event_bridge.py                  |  161 ---
+ tests/test_active_start_and_parent_selection.py    |  226 ----
+ tests/test_cooperation_and_shortage_anchors.py     |  256 -----
+ tests/test_core_ps_gate.py                         |  230 ----
+ tests/test_diagnosis_subproblem_viability.py       |  188 ---
+ tests/test_fe_convergence.py                       |  177 ---
+ tests/test_formal_comparison.py                    |  191 +---
+ tests/test_formal_external_integration.py          |   20 +-
+ tests/test_formal_preflight.py                     |    6 +-
+ tests/test_full_parameter_defaults.py              |  110 --
+ tests/test_hlns_cleanup.py                         |  308 -----
+ tests/test_hlns_integration.py                     |  228 ----
+ tests/test_hlns_paper_ablations.py                 |  323 ------
+ tests/test_hlns_performance_equivalence.py         |  196 ----
+ tests/test_hlns_prefix_validation.py               |   73 --
+ tests/test_hlns_repair.py                          |  189 ---
+ tests/test_hlns_variants.py                        |  152 ---
+ tests/test_performance_equivalent_helpers.py       |   91 --
+ tests/test_pre_ablation_hlns.py                    |  451 --------
+ tests/test_ps_relinking.py                         |  324 ------
+ tests/test_shortage_sensitivity.py                 |  212 ----
+ tests/test_sis_active_lever.py                     |  191 ----
+ tests/test_sis_diagnostic_observer.py              |  104 --
+ tests/test_sis_eta_screen.py                       |  119 --
+ tests/test_sis_local_viability.py                  |  243 ----
+ tests/test_sis_prefix_replay.py                    |  161 ---
+ tests/test_sis_role_direction.py                   |  256 -----
+ tests/test_sis_selection_aware.py                  |  193 ----
+ tests/test_wip_graph_ablation_variants.py          |  143 ---
+ tests/test_wip_graph_dual_population.py            |  699 ------------
+ 63 files changed, 68 insertions(+), 14237 deletions(-)

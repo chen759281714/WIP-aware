@@ -51,7 +51,7 @@ class PreflightTests(unittest.TestCase):
         Path('/private/tmp/preflight-parameters.json').write_text(json.dumps(results,indent=2))
 
     def test_batch_identity_invariance_and_dependencies(self):
-        for a in f.REGISTRY:
+        for a in (*f.HISTORICAL_IDENTITIES, *f.REGISTRY):
             t=dict(algorithm=a,instance=self.sample,seed=10);i=f.source_identity(t,self.config)
             c=copy.deepcopy(self.config);c.update(run_algorithms=['nsga2'],analysis_algorithms=list(f.REGISTRY))
             self.assertEqual(i,f.source_identity(t,c))
@@ -69,7 +69,7 @@ class PreflightTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='formal-preflight-') as temp:
             c=copy.deepcopy(self.config);c.update(output=temp,instances=[self.sample],seeds=[10],subset=True)
             source=f.load_record(dict(algorithm='full',instance=self.sample,seed=10),self.config)
-            for a in f.REGISTRY:
+            for a in (*f.HISTORICAL_IDENTITIES, *f.REGISTRY):
                 t=dict(algorithm=a,instance=self.sample,seed=10)
                 if a in f.LEGACY_ALGORITHMS:r=f.load_record(t,self.config)
                 else:
@@ -98,7 +98,7 @@ class PreflightTests(unittest.TestCase):
             # 禁止分析路径导入优化器；绘图同样只读保存数据。
             with patch('importlib.import_module',side_effect=AssertionError('禁止导入优化器')),patch.object(f,'run_task',side_effect=AssertionError('禁止优化')),patch.object(f,'MAKE_FIGURES',False):
                 five=f.analyze_mode(c)
-                c['analysis_algorithms']=list(f.REGISTRY);eight=f.analyze_mode(c)
+                c['analysis_algorithms']=[*f.HISTORICAL_IDENTITIES, *f.REGISTRY];eight=f.analyze_mode(c)
                 self.assertNotEqual(five,eight)
                 for folder in (five,eight):
                     for n in ('run_metrics.csv','instance_summary.csv','overall_summary.csv','group_summary.csv','convergence_runs.csv','convergence_summary.csv','normalization_bounds.json','reference_fronts.json','evaluation_config.json'):

@@ -1,0 +1,3481 @@
+{
+  "cohorts": {
+    "frozen": {
+      "n": 18,
+      "policy": {
+        "P0": {
+          "competitive_parents": 14,
+          "contests": 594,
+          "sizes": {
+            "2": 387,
+            "3": 157,
+            "4": 42,
+            "5": 8
+          },
+          "bypass": 376,
+          "clean_median_ms": 12.218146000000152,
+          "clean_mean_ms": 21.47542361111102,
+          "scan_audit_mean_ms": 0.984450222218294,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 16288,
+          "max_wait": 552
+        },
+        "P1": {
+          "competitive_parents": 14,
+          "contests": 577,
+          "sizes": {
+            "2": 356,
+            "3": 156,
+            "4": 53,
+            "5": 12
+          },
+          "bypass": 0,
+          "clean_median_ms": 12.762603999999955,
+          "clean_mean_ms": 22.08674755555555,
+          "scan_audit_mean_ms": 1.0355291666656792,
+          "policy_order_audit_total_ms": 1.178837999995408,
+          "total_scan_calls": 16294,
+          "max_wait": 121
+        },
+        "P2": {
+          "competitive_parents": 14,
+          "contests": 649,
+          "sizes": {
+            "2": 387,
+            "3": 184,
+            "4": 63,
+            "5": 15
+          },
+          "bypass": 433,
+          "clean_median_ms": 12.61135449999995,
+          "clean_mean_ms": 22.238824111111136,
+          "scan_audit_mean_ms": 1.1162235555555424,
+          "policy_order_audit_total_ms": 1.304660999998708,
+          "total_scan_calls": 16316,
+          "max_wait": 499
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 18,
+            "joint": {
+              "worse_better": 4,
+              "equal_better": 1,
+              "equal_equal": 5,
+              "better_worse": 2,
+              "worse_worse": 5,
+              "better_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 3,
+                "worse": 9,
+                "equal": 6,
+                "mean": 26.055555555555557,
+                "median": 1.0,
+                "range": [
+                  -117,
+                  218
+                ]
+              },
+              "delta_s": {
+                "better": 6,
+                "worse": 7,
+                "equal": 5,
+                "mean": 379.1666666666667,
+                "median": 0.0,
+                "range": [
+                  -1796.0,
+                  5083.0
+                ]
+              },
+              "delta_block": {
+                "better": 7,
+                "worse": 6,
+                "equal": 5,
+                "mean": -109.77777777777777,
+                "median": 0.0,
+                "range": [
+                  -3246,
+                  721
+                ]
+              }
+            },
+            "winner_changed": 13,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 13,
+            "contests": {
+              "same_context_different_winner": 18,
+              "same_context_same_winner": 23,
+              "different_state": 461,
+              "one_sided": 383
+            }
+          },
+          "competitive": {
+            "n": 14,
+            "joint": {
+              "worse_better": 4,
+              "equal_better": 1,
+              "equal_equal": 1,
+              "better_worse": 2,
+              "worse_worse": 5,
+              "better_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 3,
+                "worse": 9,
+                "equal": 2,
+                "mean": 33.5,
+                "median": 19.5,
+                "range": [
+                  -117,
+                  218
+                ]
+              },
+              "delta_s": {
+                "better": 6,
+                "worse": 7,
+                "equal": 1,
+                "mean": 487.5,
+                "median": 154.0,
+                "range": [
+                  -1796.0,
+                  5083.0
+                ]
+              },
+              "delta_block": {
+                "better": 7,
+                "worse": 6,
+                "equal": 1,
+                "mean": -141.14285714285714,
+                "median": -3.0,
+                "range": [
+                  -3246,
+                  721
+                ]
+              }
+            },
+            "winner_changed": 13,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 13,
+            "contests": {
+              "same_context_different_winner": 18,
+              "same_context_same_winner": 23,
+              "different_state": 461,
+              "one_sided": 383
+            }
+          },
+          "noncompetitive": {
+            "n": 4,
+            "joint": {
+              "equal_equal": 4
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 18,
+            "joint": {
+              "worse_worse": 6,
+              "equal_worse": 1,
+              "equal_equal": 4,
+              "worse_better": 2,
+              "better_worse": 2,
+              "better_better": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 5,
+                "worse": 8,
+                "equal": 5,
+                "mean": 21.38888888888889,
+                "median": 0.0,
+                "range": [
+                  -99,
+                  164
+                ]
+              },
+              "delta_s": {
+                "better": 5,
+                "worse": 9,
+                "equal": 4,
+                "mean": 349.6666666666667,
+                "median": 3.5,
+                "range": [
+                  -316.0,
+                  2407.0
+                ]
+              },
+              "delta_block": {
+                "better": 4,
+                "worse": 10,
+                "equal": 4,
+                "mean": 178.27777777777777,
+                "median": 13.0,
+                "range": [
+                  -576,
+                  1345
+                ]
+              }
+            },
+            "winner_changed": 14,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 14,
+            "contests": {
+              "one_sided": 431,
+              "same_context_different_winner": 16,
+              "different_state": 493,
+              "same_context_same_winner": 19
+            }
+          },
+          "competitive": {
+            "n": 14,
+            "joint": {
+              "worse_worse": 6,
+              "equal_worse": 1,
+              "worse_better": 2,
+              "better_worse": 2,
+              "better_better": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 5,
+                "worse": 8,
+                "equal": 1,
+                "mean": 27.5,
+                "median": 18.0,
+                "range": [
+                  -99,
+                  164
+                ]
+              },
+              "delta_s": {
+                "better": 5,
+                "worse": 9,
+                "equal": 0,
+                "mean": 449.57142857142856,
+                "median": 66.5,
+                "range": [
+                  -316.0,
+                  2407.0
+                ]
+              },
+              "delta_block": {
+                "better": 4,
+                "worse": 10,
+                "equal": 0,
+                "mean": 229.21428571428572,
+                "median": 44.5,
+                "range": [
+                  -576,
+                  1345
+                ]
+              }
+            },
+            "winner_changed": 14,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 14,
+            "contests": {
+              "one_sided": 431,
+              "same_context_different_winner": 16,
+              "different_state": 493,
+              "same_context_same_winner": 19
+            }
+          },
+          "noncompetitive": {
+            "n": 4,
+            "joint": {
+              "equal_equal": 4
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 18,
+            "joint": {
+              "better_worse": 3,
+              "equal_worse": 1,
+              "worse_worse": 3,
+              "equal_equal": 4,
+              "worse_better": 2,
+              "better_better": 5
+            },
+            "objective": {
+              "delta_m": {
+                "better": 8,
+                "worse": 5,
+                "equal": 5,
+                "mean": -4.666666666666667,
+                "median": 0.0,
+                "range": [
+                  -111,
+                  97
+                ]
+              },
+              "delta_s": {
+                "better": 7,
+                "worse": 7,
+                "equal": 4,
+                "mean": -29.5,
+                "median": 0.0,
+                "range": [
+                  -2696.0,
+                  4203.0
+                ]
+              },
+              "delta_block": {
+                "better": 4,
+                "worse": 10,
+                "equal": 4,
+                "mean": 288.05555555555554,
+                "median": 23.0,
+                "range": [
+                  -225,
+                  4009
+                ]
+              }
+            },
+            "winner_changed": 14,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 14,
+            "contests": {
+              "different_state": 498,
+              "one_sided": 400,
+              "same_context_different_winner": 19,
+              "same_context_same_winner": 10
+            }
+          },
+          "competitive": {
+            "n": 14,
+            "joint": {
+              "better_worse": 3,
+              "equal_worse": 1,
+              "worse_worse": 3,
+              "worse_better": 2,
+              "better_better": 5
+            },
+            "objective": {
+              "delta_m": {
+                "better": 8,
+                "worse": 5,
+                "equal": 1,
+                "mean": -6,
+                "median": -6.5,
+                "range": [
+                  -111,
+                  97
+                ]
+              },
+              "delta_s": {
+                "better": 7,
+                "worse": 7,
+                "equal": 0,
+                "mean": -37.92857142857143,
+                "median": 3.0,
+                "range": [
+                  -2696.0,
+                  4203.0
+                ]
+              },
+              "delta_block": {
+                "better": 4,
+                "worse": 10,
+                "equal": 0,
+                "mean": 370.35714285714283,
+                "median": 45.0,
+                "range": [
+                  -225,
+                  4009
+                ]
+              }
+            },
+            "winner_changed": 14,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 14,
+            "contests": {
+              "different_state": 498,
+              "one_sided": 400,
+              "same_context_different_winner": 19,
+              "same_context_same_winner": 10
+            }
+          },
+          "noncompetitive": {
+            "n": 4,
+            "joint": {
+              "equal_equal": 4
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 4,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    }
+  },
+  "instances": {
+    "WIPHFSP_S1_P1_B1": {
+      "n": 3,
+      "policy": {
+        "P0": {
+          "competitive_parents": 3,
+          "contests": 13,
+          "sizes": {
+            "2": 12,
+            "3": 1
+          },
+          "bypass": 4,
+          "clean_median_ms": 2.9956670000000907,
+          "clean_mean_ms": 2.9972916666666607,
+          "scan_audit_mean_ms": 0.1480590000005518,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 704,
+          "max_wait": 146
+        },
+        "P1": {
+          "competitive_parents": 3,
+          "contests": 12,
+          "sizes": {
+            "2": 11,
+            "3": 1
+          },
+          "bypass": 0,
+          "clean_median_ms": 3.157291000000062,
+          "clean_mean_ms": 3.157013666666727,
+          "scan_audit_mean_ms": 0.18304266666654043,
+          "policy_order_audit_total_ms": 0.0227049999997897,
+          "total_scan_calls": 707,
+          "max_wait": 60
+        },
+        "P2": {
+          "competitive_parents": 3,
+          "contests": 13,
+          "sizes": {
+            "2": 13
+          },
+          "bypass": 8,
+          "clean_median_ms": 3.176874999999968,
+          "clean_mean_ms": 3.1775276666666428,
+          "scan_audit_mean_ms": 0.17141733333370102,
+          "policy_order_audit_total_ms": 0.02366800000008773,
+          "total_scan_calls": 707,
+          "max_wait": 146
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_better": 1,
+              "equal_better": 1,
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 1,
+                "equal": 2,
+                "mean": 10,
+                "median": 0,
+                "range": [
+                  0,
+                  30
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 0,
+                "equal": 1,
+                "mean": -9.666666666666666,
+                "median": -11.0,
+                "range": [
+                  -18.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 0,
+                "equal": 1,
+                "mean": -31,
+                "median": -6,
+                "range": [
+                  -87,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "same_context_different_winner": 2,
+              "same_context_same_winner": 9,
+              "different_state": 1,
+              "one_sided": 1
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_better": 1,
+              "equal_better": 1,
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 1,
+                "equal": 2,
+                "mean": 10,
+                "median": 0,
+                "range": [
+                  0,
+                  30
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 0,
+                "equal": 1,
+                "mean": -9.666666666666666,
+                "median": -11.0,
+                "range": [
+                  -18.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 0,
+                "equal": 1,
+                "mean": -31,
+                "median": -6,
+                "range": [
+                  -87,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "same_context_different_winner": 2,
+              "same_context_same_winner": 9,
+              "different_state": 1,
+              "one_sided": 1
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 2,
+              "equal_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 2,
+                "equal": 1,
+                "mean": 12,
+                "median": 11,
+                "range": [
+                  0,
+                  25
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 46.666666666666664,
+                "median": 23.0,
+                "range": [
+                  7.0,
+                  110.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 7,
+                "median": 17,
+                "range": [
+                  -19,
+                  23
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "one_sided": 3,
+              "same_context_different_winner": 3,
+              "different_state": 5,
+              "same_context_same_winner": 5
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 2,
+              "equal_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 2,
+                "equal": 1,
+                "mean": 12,
+                "median": 11,
+                "range": [
+                  0,
+                  25
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 46.666666666666664,
+                "median": 23.0,
+                "range": [
+                  7.0,
+                  110.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 7,
+                "median": 17,
+                "range": [
+                  -19,
+                  23
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "one_sided": 3,
+              "same_context_different_winner": 3,
+              "different_state": 5,
+              "same_context_same_winner": 5
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "better_worse": 1,
+              "equal_worse": 1,
+              "worse_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 2,
+                "median": 0,
+                "range": [
+                  -5,
+                  11
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 56.333333333333336,
+                "median": 25.0,
+                "range": [
+                  23.0,
+                  121.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 38,
+                "median": 29,
+                "range": [
+                  17,
+                  68
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 6,
+              "one_sided": 2,
+              "same_context_different_winner": 4,
+              "same_context_same_winner": 3
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "better_worse": 1,
+              "equal_worse": 1,
+              "worse_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 2,
+                "median": 0,
+                "range": [
+                  -5,
+                  11
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 56.333333333333336,
+                "median": 25.0,
+                "range": [
+                  23.0,
+                  121.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 38,
+                "median": 29,
+                "range": [
+                  17,
+                  68
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 6,
+              "one_sided": 2,
+              "same_context_different_winner": 4,
+              "same_context_same_winner": 3
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    },
+    "WIPHFSP_S1_P3_B3": {
+      "n": 3,
+      "policy": {
+        "P0": {
+          "competitive_parents": 0,
+          "contests": 0,
+          "sizes": {},
+          "bypass": 0,
+          "clean_median_ms": 3.0525830000001086,
+          "clean_mean_ms": 3.0569996666666897,
+          "scan_audit_mean_ms": 0.12649900000101985,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 704,
+          "max_wait": 33
+        },
+        "P1": {
+          "competitive_parents": 0,
+          "contests": 0,
+          "sizes": {},
+          "bypass": 0,
+          "clean_median_ms": 3.1634169999998907,
+          "clean_mean_ms": 3.152888999999955,
+          "scan_audit_mean_ms": 0.14592366666647352,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 704,
+          "max_wait": 33
+        },
+        "P2": {
+          "competitive_parents": 0,
+          "contests": 0,
+          "sizes": {},
+          "bypass": 0,
+          "clean_median_ms": 3.203875000000078,
+          "clean_mean_ms": 3.1667083333333976,
+          "scan_audit_mean_ms": 0.19675200000046633,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 704,
+          "max_wait": 33
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "equal_equal": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          },
+          "competitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          },
+          "noncompetitive": {
+            "n": 3,
+            "joint": {
+              "equal_equal": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "equal_equal": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          },
+          "competitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          },
+          "noncompetitive": {
+            "n": 3,
+            "joint": {
+              "equal_equal": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "equal_equal": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          },
+          "competitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          },
+          "noncompetitive": {
+            "n": 3,
+            "joint": {
+              "equal_equal": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 3,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    },
+    "WIPHFSP_S4_P2_B2": {
+      "n": 3,
+      "policy": {
+        "P0": {
+          "competitive_parents": 2,
+          "contests": 10,
+          "sizes": {
+            "2": 10
+          },
+          "bypass": 5,
+          "clean_median_ms": 12.083875000000077,
+          "clean_mean_ms": 12.099819333333336,
+          "scan_audit_mean_ms": 0.4435726666680573,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 2077,
+          "max_wait": 50
+        },
+        "P1": {
+          "competitive_parents": 2,
+          "contests": 9,
+          "sizes": {
+            "2": 9
+          },
+          "bypass": 0,
+          "clean_median_ms": 12.474791999999901,
+          "clean_mean_ms": 12.472972333333296,
+          "scan_audit_mean_ms": 0.4599803333328693,
+          "policy_order_audit_total_ms": 0.02033300000037208,
+          "total_scan_calls": 2080,
+          "max_wait": 42
+        },
+        "P2": {
+          "competitive_parents": 2,
+          "contests": 8,
+          "sizes": {
+            "2": 8
+          },
+          "bypass": 6,
+          "clean_median_ms": 12.407124999999963,
+          "clean_mean_ms": 12.43812499999993,
+          "scan_audit_mean_ms": 0.4576296666654785,
+          "policy_order_audit_total_ms": 0.01808400000014032,
+          "total_scan_calls": 2071,
+          "max_wait": 85
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_better": 1,
+              "better_worse": 1,
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  -9,
+                  9
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 110.33333333333333,
+                "median": 0.0,
+                "range": [
+                  -11.0,
+                  342.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": -5,
+                "median": 0,
+                "range": [
+                  -26,
+                  11
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "one_sided": 3,
+              "different_state": 7,
+              "same_context_different_winner": 2,
+              "same_context_same_winner": 1
+            }
+          },
+          "competitive": {
+            "n": 2,
+            "joint": {
+              "worse_better": 1,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": 0,
+                "median": 0.0,
+                "range": [
+                  -9,
+                  9
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": 165.5,
+                "median": 165.5,
+                "range": [
+                  -11.0,
+                  342.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": -7.5,
+                "median": -7.5,
+                "range": [
+                  -26,
+                  11
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "one_sided": 3,
+              "different_state": 7,
+              "same_context_different_winner": 2,
+              "same_context_same_winner": 1
+            }
+          },
+          "noncompetitive": {
+            "n": 1,
+            "joint": {
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_better": 1,
+              "better_worse": 1,
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 11.666666666666666,
+                "median": 0,
+                "range": [
+                  -27,
+                  62
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 39.333333333333336,
+                "median": 0.0,
+                "range": [
+                  -265.0,
+                  383.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 2,
+                "equal": 1,
+                "mean": 25,
+                "median": 9,
+                "range": [
+                  0,
+                  66
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "same_context_different_winner": 2,
+              "different_state": 4,
+              "same_context_same_winner": 3,
+              "one_sided": 2
+            }
+          },
+          "competitive": {
+            "n": 2,
+            "joint": {
+              "worse_better": 1,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": 17.5,
+                "median": 17.5,
+                "range": [
+                  -27,
+                  62
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": 59.0,
+                "median": 59.0,
+                "range": [
+                  -265.0,
+                  383.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 2,
+                "equal": 0,
+                "mean": 37.5,
+                "median": 37.5,
+                "range": [
+                  9,
+                  66
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "same_context_different_winner": 2,
+              "different_state": 4,
+              "same_context_same_winner": 3,
+              "one_sided": 2
+            }
+          },
+          "noncompetitive": {
+            "n": 1,
+            "joint": {
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_better": 1,
+              "better_worse": 1,
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": 11.666666666666666,
+                "median": 0,
+                "range": [
+                  -18,
+                  53
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 1,
+                "equal": 1,
+                "mean": -71.0,
+                "median": 0.0,
+                "range": [
+                  -254.0,
+                  41.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 2,
+                "equal": 1,
+                "mean": 30,
+                "median": 35,
+                "range": [
+                  0,
+                  55
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "one_sided": 4,
+              "different_state": 5,
+              "same_context_different_winner": 2,
+              "same_context_same_winner": 1
+            }
+          },
+          "competitive": {
+            "n": 2,
+            "joint": {
+              "worse_better": 1,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": 17.5,
+                "median": 17.5,
+                "range": [
+                  -18,
+                  53
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 1,
+                "equal": 0,
+                "mean": -106.5,
+                "median": -106.5,
+                "range": [
+                  -254.0,
+                  41.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 2,
+                "equal": 0,
+                "mean": 45,
+                "median": 45.0,
+                "range": [
+                  35,
+                  55
+                ]
+              }
+            },
+            "winner_changed": 2,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 2,
+            "contests": {
+              "one_sided": 4,
+              "different_state": 5,
+              "same_context_different_winner": 2,
+              "same_context_same_winner": 1
+            }
+          },
+          "noncompetitive": {
+            "n": 1,
+            "joint": {
+              "equal_equal": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0.0,
+                "median": 0.0,
+                "range": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 1,
+                "mean": 0,
+                "median": 0,
+                "range": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    },
+    "WIPHFSP_S4_P3_B1": {
+      "n": 3,
+      "policy": {
+        "P0": {
+          "competitive_parents": 3,
+          "contests": 87,
+          "sizes": {
+            "2": 54,
+            "3": 26,
+            "4": 7
+          },
+          "bypass": 52,
+          "clean_median_ms": 12.410082999999794,
+          "clean_mean_ms": 12.45915266666664,
+          "scan_audit_mean_ms": 0.6678036666675583,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 2063,
+          "max_wait": 263
+        },
+        "P1": {
+          "competitive_parents": 3,
+          "contests": 107,
+          "sizes": {
+            "2": 66,
+            "3": 29,
+            "4": 12
+          },
+          "bypass": 0,
+          "clean_median_ms": 13.134540999999889,
+          "clean_mean_ms": 13.105027333333297,
+          "scan_audit_mean_ms": 0.8275493333303648,
+          "policy_order_audit_total_ms": 0.34928900000030794,
+          "total_scan_calls": 2082,
+          "max_wait": 120
+        },
+        "P2": {
+          "competitive_parents": 3,
+          "contests": 108,
+          "sizes": {
+            "2": 68,
+            "3": 30,
+            "4": 10
+          },
+          "bypass": 66,
+          "clean_median_ms": 12.977500000000308,
+          "clean_mean_ms": 12.962986333333445,
+          "scan_audit_mean_ms": 0.8903743333340172,
+          "policy_order_audit_total_ms": 0.18007900000061028,
+          "total_scan_calls": 2069,
+          "max_wait": 279
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 132,
+                "median": 112,
+                "range": [
+                  66,
+                  218
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 347.3333333333333,
+                "median": 338.0,
+                "range": [
+                  308.0,
+                  396.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 441.3333333333333,
+                "median": 652,
+                "range": [
+                  -38,
+                  710
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 83,
+              "one_sided": 49,
+              "same_context_different_winner": 3,
+              "same_context_same_winner": 3
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 3
+            },
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 132,
+                "median": 112,
+                "range": [
+                  66,
+                  218
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 347.3333333333333,
+                "median": 338.0,
+                "range": [
+                  308.0,
+                  396.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 441.3333333333333,
+                "median": 652,
+                "range": [
+                  -38,
+                  710
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 83,
+              "one_sided": 49,
+              "same_context_different_winner": 3,
+              "same_context_same_winner": 3
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 2,
+              "better_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 87.33333333333333,
+                "median": 107,
+                "range": [
+                  -9,
+                  164
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 286.3333333333333,
+                "median": 321.0,
+                "range": [
+                  -303.0,
+                  841.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 601,
+                "median": 527,
+                "range": [
+                  427,
+                  849
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 86,
+              "one_sided": 58,
+              "same_context_different_winner": 3,
+              "same_context_same_winner": 1
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 2,
+              "better_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 87.33333333333333,
+                "median": 107,
+                "range": [
+                  -9,
+                  164
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 286.3333333333333,
+                "median": 321.0,
+                "range": [
+                  -303.0,
+                  841.0
+                ]
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 601,
+                "median": 527,
+                "range": [
+                  427,
+                  849
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 86,
+              "one_sided": 58,
+              "same_context_different_winner": 3,
+              "same_context_same_winner": 1
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "better_better": 2,
+              "worse_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -44.666666666666664,
+                "median": -75,
+                "range": [
+                  -111,
+                  52
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -61.0,
+                "median": -17.0,
+                "range": [
+                  -611.0,
+                  445.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 159.66666666666666,
+                "median": 139,
+                "range": [
+                  -225,
+                  565
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 95,
+              "same_context_same_winner": 4,
+              "one_sided": 57,
+              "same_context_different_winner": 3
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "better_better": 2,
+              "worse_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -44.666666666666664,
+                "median": -75,
+                "range": [
+                  -111,
+                  52
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -61.0,
+                "median": -17.0,
+                "range": [
+                  -611.0,
+                  445.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 159.66666666666666,
+                "median": 139,
+                "range": [
+                  -225,
+                  565
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 95,
+              "same_context_same_winner": 4,
+              "one_sided": 57,
+              "same_context_different_winner": 3
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    },
+    "WIPHFSP_S8_P3_B2": {
+      "n": 3,
+      "policy": {
+        "P0": {
+          "competitive_parents": 3,
+          "contests": 293,
+          "sizes": {
+            "2": 161,
+            "3": 96,
+            "4": 28,
+            "5": 8
+          },
+          "bypass": 201,
+          "clean_median_ms": 48.037874999998564,
+          "clean_mean_ms": 48.47612533333271,
+          "scan_audit_mean_ms": 2.475831333335362,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 5354,
+          "max_wait": 552
+        },
+        "P1": {
+          "competitive_parents": 3,
+          "contests": 266,
+          "sizes": {
+            "2": 132,
+            "3": 88,
+            "4": 34,
+            "5": 12
+          },
+          "bypass": 0,
+          "clean_median_ms": 49.99066699999943,
+          "clean_mean_ms": 49.65383333333347,
+          "scan_audit_mean_ms": 2.549988666669556,
+          "policy_order_audit_total_ms": 0.47946099999851555,
+          "total_scan_calls": 5363,
+          "max_wait": 121
+        },
+        "P2": {
+          "competitive_parents": 3,
+          "contests": 333,
+          "sizes": {
+            "2": 159,
+            "3": 112,
+            "4": 47,
+            "5": 15
+          },
+          "bypass": 235,
+          "clean_median_ms": 50.53279200000027,
+          "clean_mean_ms": 50.334333333333404,
+          "scan_audit_mean_ms": 2.862220666656571,
+          "policy_order_audit_total_ms": 0.7119180000039194,
+          "total_scan_calls": 5391,
+          "max_wait": 499
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 1,
+              "better_worse": 1,
+              "worse_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 6,
+                "median": 2,
+                "range": [
+                  -117,
+                  133
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 1764.0,
+                "median": 2005.0,
+                "range": [
+                  -1796.0,
+                  5083.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -890.6666666666666,
+                "median": -147,
+                "range": [
+                  -3246,
+                  721
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 225,
+              "one_sided": 190,
+              "same_context_different_winner": 4,
+              "same_context_same_winner": 6
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 1,
+              "better_worse": 1,
+              "worse_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 6,
+                "median": 2,
+                "range": [
+                  -117,
+                  133
+                ]
+              },
+              "delta_s": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 1764.0,
+                "median": 2005.0,
+                "range": [
+                  -1796.0,
+                  5083.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -890.6666666666666,
+                "median": -147,
+                "range": [
+                  -3246,
+                  721
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 225,
+              "one_sided": 190,
+              "same_context_different_winner": 4,
+              "same_context_same_winner": 6
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 2,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 42,
+                "median": 54,
+                "range": [
+                  -27,
+                  99
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 1962.6666666666667,
+                "median": 2387.0,
+                "range": [
+                  1094.0,
+                  2407.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 600.3333333333334,
+                "median": 763,
+                "range": [
+                  -307,
+                  1345
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 241,
+              "one_sided": 229,
+              "same_context_different_winner": 4,
+              "same_context_same_winner": 5
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 2,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 42,
+                "median": 54,
+                "range": [
+                  -27,
+                  99
+                ]
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 3,
+                "equal": 0,
+                "mean": 1962.6666666666667,
+                "median": 2387.0,
+                "range": [
+                  1094.0,
+                  2407.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 600.3333333333334,
+                "median": 763,
+                "range": [
+                  -307,
+                  1345
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 241,
+              "one_sided": 229,
+              "same_context_different_winner": 4,
+              "same_context_same_winner": 5
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "better_better": 1,
+              "worse_better": 1,
+              "worse_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 36,
+                "median": 90,
+                "range": [
+                  -79,
+                  97
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": 198.66666666666666,
+                "median": -911.0,
+                "range": [
+                  -2696.0,
+                  4203.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 1491,
+                "median": 624,
+                "range": [
+                  -160,
+                  4009
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 240,
+              "one_sided": 201,
+              "same_context_different_winner": 3,
+              "same_context_same_winner": 2
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "better_better": 1,
+              "worse_better": 1,
+              "worse_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 36,
+                "median": 90,
+                "range": [
+                  -79,
+                  97
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": 198.66666666666666,
+                "median": -911.0,
+                "range": [
+                  -2696.0,
+                  4203.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 1491,
+                "median": 624,
+                "range": [
+                  -160,
+                  4009
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 240,
+              "one_sided": 201,
+              "same_context_different_winner": 3,
+              "same_context_same_winner": 2
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    },
+    "WIPHFSP_S8_P4_B3": {
+      "n": 3,
+      "policy": {
+        "P0": {
+          "competitive_parents": 3,
+          "contests": 191,
+          "sizes": {
+            "2": 150,
+            "3": 34,
+            "4": 7
+          },
+          "bypass": 114,
+          "clean_median_ms": 49.60183400000062,
+          "clean_mean_ms": 49.76315300000008,
+          "scan_audit_mean_ms": 2.0449356666372154,
+          "policy_order_audit_total_ms": 0.0,
+          "total_scan_calls": 5386,
+          "max_wait": 194
+        },
+        "P1": {
+          "competitive_parents": 3,
+          "contests": 183,
+          "sizes": {
+            "2": 138,
+            "3": 38,
+            "4": 7
+          },
+          "bypass": 0,
+          "clean_median_ms": 51.269375000000394,
+          "clean_mean_ms": 50.978749666666566,
+          "scan_audit_mean_ms": 2.0466903333282715,
+          "policy_order_audit_total_ms": 0.3070499999964227,
+          "total_scan_calls": 5358,
+          "max_wait": 106
+        },
+        "P2": {
+          "competitive_parents": 3,
+          "contests": 187,
+          "sizes": {
+            "2": 139,
+            "3": 42,
+            "4": 6
+          },
+          "bypass": 118,
+          "clean_median_ms": 51.18370900000002,
+          "clean_mean_ms": 51.35326399999999,
+          "scan_audit_mean_ms": 2.1189473333430207,
+          "policy_order_audit_total_ms": 0.3709119999939503,
+          "total_scan_calls": 5374,
+          "max_wait": 193
+        }
+      },
+      "paired": {
+        "P1_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 1,
+              "better_better": 1,
+              "worse_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 8.333333333333334,
+                "median": 55,
+                "range": [
+                  -91,
+                  61
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": 63.0,
+                "median": -67.0,
+                "range": [
+                  -276.0,
+                  532.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": -173.33333333333334,
+                "median": 83,
+                "range": [
+                  -941,
+                  338
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "one_sided": 140,
+              "different_state": 145,
+              "same_context_different_winner": 7,
+              "same_context_same_winner": 4
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "worse_worse": 1,
+              "better_better": 1,
+              "worse_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": 8.333333333333334,
+                "median": 55,
+                "range": [
+                  -91,
+                  61
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": 63.0,
+                "median": -67.0,
+                "range": [
+                  -276.0,
+                  532.0
+                ]
+              },
+              "delta_block": {
+                "better": 1,
+                "worse": 2,
+                "equal": 0,
+                "mean": -173.33333333333334,
+                "median": 83,
+                "range": [
+                  -941,
+                  338
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "one_sided": 140,
+              "different_state": 145,
+              "same_context_different_winner": 7,
+              "same_context_same_winner": 4
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P0": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "better_better": 2,
+              "worse_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -24.666666666666668,
+                "median": -16,
+                "range": [
+                  -99,
+                  41
+                ]
+              },
+              "delta_s": {
+                "better": 3,
+                "worse": 0,
+                "equal": 0,
+                "mean": -237.0,
+                "median": -301.0,
+                "range": [
+                  -316.0,
+                  -94.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -163.66666666666666,
+                "median": -88,
+                "range": [
+                  -576,
+                  173
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 157,
+              "same_context_same_winner": 5,
+              "one_sided": 139,
+              "same_context_different_winner": 4
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "better_better": 2,
+              "worse_better": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -24.666666666666668,
+                "median": -16,
+                "range": [
+                  -99,
+                  41
+                ]
+              },
+              "delta_s": {
+                "better": 3,
+                "worse": 0,
+                "equal": 0,
+                "mean": -237.0,
+                "median": -301.0,
+                "range": [
+                  -316.0,
+                  -94.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -163.66666666666666,
+                "median": -88,
+                "range": [
+                  -576,
+                  173
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 157,
+              "same_context_same_winner": 5,
+              "one_sided": 139,
+              "same_context_different_winner": 4
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        },
+        "P2_P1": {
+          "all": {
+            "n": 3,
+            "joint": {
+              "better_better": 2,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 3,
+                "worse": 0,
+                "equal": 0,
+                "mean": -33,
+                "median": -14,
+                "range": [
+                  -77,
+                  -8
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -300.0,
+                "median": -249.0,
+                "range": [
+                  -833.0,
+                  182.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": 9.666666666666666,
+                "median": -165,
+                "range": [
+                  -171,
+                  365
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 152,
+              "one_sided": 136,
+              "same_context_different_winner": 7
+            }
+          },
+          "competitive": {
+            "n": 3,
+            "joint": {
+              "better_better": 2,
+              "better_worse": 1
+            },
+            "objective": {
+              "delta_m": {
+                "better": 3,
+                "worse": 0,
+                "equal": 0,
+                "mean": -33,
+                "median": -14,
+                "range": [
+                  -77,
+                  -8
+                ]
+              },
+              "delta_s": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": -300.0,
+                "median": -249.0,
+                "range": [
+                  -833.0,
+                  182.0
+                ]
+              },
+              "delta_block": {
+                "better": 2,
+                "worse": 1,
+                "equal": 0,
+                "mean": 9.666666666666666,
+                "median": -165,
+                "range": [
+                  -171,
+                  365
+                ]
+              }
+            },
+            "winner_changed": 3,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 3,
+            "contests": {
+              "different_state": 152,
+              "one_sided": 136,
+              "same_context_different_winner": 7
+            }
+          },
+          "noncompetitive": {
+            "n": 0,
+            "joint": {},
+            "objective": {
+              "delta_m": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_s": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              },
+              "delta_block": {
+                "better": 0,
+                "worse": 0,
+                "equal": 0,
+                "mean": null,
+                "median": null,
+                "range": null
+              }
+            },
+            "winner_changed": 0,
+            "tie_and_different_winner": 0,
+            "timeline_changed": 0,
+            "contests": {}
+          }
+        }
+      }
+    }
+  },
+  "competitive_parents": 14,
+  "invariance": {
+    "P0": {
+      "n": 36,
+      "same": {
+        "rows": 22,
+        "trace": 22,
+        "triggers": 22,
+        "admissions": 22,
+        "makespan": 23,
+        "shortage": 22,
+        "graph": 22,
+        "event_order": 22
+      },
+      "physical_same": 22
+    },
+    "P1": {
+      "n": 36,
+      "same": {
+        "rows": 36,
+        "trace": 36,
+        "triggers": 36,
+        "admissions": 36,
+        "makespan": 36,
+        "shortage": 36,
+        "graph": 36,
+        "event_order": 36
+      },
+      "physical_same": 36
+    },
+    "P2": {
+      "n": 36,
+      "same": {
+        "rows": 36,
+        "trace": 36,
+        "triggers": 36,
+        "admissions": 36,
+        "makespan": 36,
+        "shortage": 36,
+        "graph": 36,
+        "event_order": 36
+      },
+      "physical_same": 36
+    }
+  },
+  "mechanisms": {
+    "different_arrivals": {
+      "P0": {
+        "makespan": 17,
+        "shortage": 1.0,
+        "total_block": 21,
+        "competitive_sweeps": 2
+      },
+      "P1": {
+        "makespan": 17,
+        "shortage": 1.0,
+        "total_block": 21,
+        "competitive_sweeps": 2
+      },
+      "P2": {
+        "makespan": 17,
+        "shortage": 1.0,
+        "total_block": 21,
+        "competitive_sweeps": 2
+      }
+    },
+    "fifo_tie": {
+      "P0": {
+        "makespan": 17,
+        "shortage": 1.0,
+        "total_block": 24,
+        "competitive_sweeps": 2
+      },
+      "P1": {
+        "makespan": 17,
+        "shortage": 1.0,
+        "total_block": 24,
+        "competitive_sweeps": 2
+      },
+      "P2": {
+        "makespan": 17,
+        "shortage": 1.0,
+        "total_block": 24,
+        "competitive_sweeps": 2
+      }
+    },
+    "same_tick": {
+      "P0": {
+        "makespan": 13,
+        "shortage": 1.0,
+        "total_block": 11,
+        "competitive_sweeps": 1
+      },
+      "P1": {
+        "makespan": 13,
+        "shortage": 1.0,
+        "total_block": 11,
+        "competitive_sweeps": 1
+      },
+      "P2": {
+        "makespan": 13,
+        "shortage": 1.0,
+        "total_block": 11,
+        "competitive_sweeps": 1
+      }
+    },
+    "independent_buffers": {
+      "P0": {
+        "makespan": 162,
+        "shortage": 6.0,
+        "total_block": 226,
+        "competitive_sweeps": 3
+      },
+      "P1": {
+        "makespan": 162,
+        "shortage": 5.0,
+        "total_block": 265,
+        "competitive_sweeps": 5
+      },
+      "P2": {
+        "makespan": 162,
+        "shortage": 5.0,
+        "total_block": 265,
+        "competitive_sweeps": 5
+      }
+    },
+    "single_waiter": {
+      "P0": {
+        "makespan": 15,
+        "shortage": 1.0,
+        "total_block": 6,
+        "competitive_sweeps": 0
+      },
+      "P1": {
+        "makespan": 15,
+        "shortage": 1.0,
+        "total_block": 6,
+        "competitive_sweeps": 0
+      },
+      "P2": {
+        "makespan": 15,
+        "shortage": 1.0,
+        "total_block": 6,
+        "competitive_sweeps": 0
+      }
+    }
+  }
+}

@@ -41,13 +41,13 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual([s['fe'] for s in r['convergence']],[12,24,36,43])
             self.assertEqual(r['convergence'][-1]['archive'],r['final_archive'])
 
-    def test_eight_algorithm_offline_analysis(self):
+    def test_four_algorithm_offline_analysis(self):
         with patch('importlib.import_module',side_effect=AssertionError('analysis imported optimizer')):
             folder=f.analyze_mode(self.config)
         import csv
         with (folder/'run_metrics.csv').open(encoding='utf-8-sig') as handle:
             rows=list(csv.DictReader(handle))
-        self.assertEqual(len(rows),16)
+        self.assertEqual(len(rows),8)
         bounds=json.loads((folder/'normalization_bounds.json').read_text())
         self.assertEqual(len(bounds),2)
         self.assertEqual(set(r['algorithm'] for r in rows),set(f.REGISTRY))
@@ -86,7 +86,7 @@ class IntegrationTests(unittest.TestCase):
     def test_external_checkpoint_not_full_multiple(self):
         with patch.object(f,'SELECTED_ALGORITHMS',list(self.params)),patch.object(f,'CONVERGENCE_INTERVAL_FE',7):
             c=f.setup();self.assertEqual(c['checkpoints'],[7,14,21,28,35,42,43])
-        with patch.object(f,'CONVERGENCE_INTERVAL_FE',7):
+        with patch.object(f,'CONVERGENCE_INTERVAL_FE',7), patch.object(f,'ANALYSIS_ALGORITHMS',['full']):
             with self.assertRaises(ValueError):f.setup()
 
     def test_real_history_samples(self):
@@ -111,14 +111,10 @@ class IntegrationTests(unittest.TestCase):
             summary.append({**t,'fe':r['actual_fe'],'archive_size':r['archive_size']})
         Path('/private/tmp/integration-boundary-summary.json').write_text(json.dumps(summary,indent=2))
 
-    def test_legacy_identity_unchanged(self):
-        # 首阶段保存的可信旧脚本快照，仅用于对照，不参与运行。
-        path=Path('/private/tmp/formal-runner-before.py')
-        if not path.exists():self.skipTest('旧脚本快照不可用；历史JSON兼容性由独立只读验证覆盖')
-        spec=importlib.util.spec_from_file_location('formal_before',path)
-        old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
-        old.ROOT=f.ROOT;old.STARTUP_SOURCE_HASHES=f.STARTUP_SOURCE_HASHES
-        for task in f.tasks(self.config,list(f.LEGACY_ALGORITHMS)):
-            self.assertEqual(old.source_identity(task,self.config),f.source_identity(task,self.config))
+    def test_historical_read_only(self):
+        for task in f.tasks(self.config, list(f.LEGACY_ALGORITHMS)):
+            with self.assertRaises(ValueError):
+                f.run_task(task, self.config)
+
 
 if __name__=='__main__':unittest.main()

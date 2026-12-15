@@ -1,0 +1,10 @@
+{
+  "benchmark": "all 18 frozen stage 2A parents across six benchmark instances",
+  "extra_if_below": {"competitive_parents": 6, "competitive_instances": 3},
+  "extra": "if triggered, first three legal random genotypes per instance using 26120800 + instance index; selection never uses outcomes",
+  "renames": ["reverse lexical order", "cyclic shift of the sorted names by one"],
+  "timing": "median of 5 uninstrumented initial-name decode+analyze repetitions per parent, rotate policy order; provenance enabled",
+  "competition_unit": "one sweep for one buffer with positive free capacity and more existing blocked eligible operations than free places",
+  "pair_context": "link by buffer and semantic triggering take. Compare winner conditional on same candidates and capacity; record state divergences separately",
+  "baseline": "both instrumented and uninstrumented P0 must yield same entire raw formal decode and analyze outputs"
+}

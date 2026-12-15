@@ -1,0 +1,62 @@
+{
+  "before": {
+    "head": "0fa375a3dbbc1cd9198df1563d4fa2a5ccd7676a",
+    "branch": "master",
+    "git_status": "M .DS_Store\n M data/.DS_Store\n M data/benchmark_candidates/.DS_Store\n M data/final_benchmark/.DS_Store\n M experiments/.DS_Store\n M experiments/results/.DS_Store\n M experiments/results/formal_comparison/analysis/latest.json\n M experiments/results/taguchi_tuning/.DS_Store\n M results/.DS_Store\n M src/.DS_Store\n?? experiments/results/formal_comparison/.DS_Store\n?? experiments/results/formal_comparison/analysis/.DS_Store\n?? experiments/results/formal_comparison/analysis/93f2c100c9773bc78b99/\n?? experiments/results/formal_comparison/figures/93f2c100c9773bc78b99/\n?? research/"
+  },
+  "after": {
+    "head": "0fa375a3dbbc1cd9198df1563d4fa2a5ccd7676a",
+    "branch": "master",
+    "git_status": "M .DS_Store\n M data/.DS_Store\n M data/benchmark_candidates/.DS_Store\n M data/final_benchmark/.DS_Store\n M experiments/.DS_Store\n D experiments/diagnostics/accepted_move_h_drift_audit.py\n D experiments/diagnostics/action_event_bridge.py\n D experiments/diagnostics/coupled_reoptimization_audit.py\n D experiments/diagnostics/diagnosis_subproblem_viability.py\n D experiments/diagnostics/shortage_sensitivity.py\n M experiments/results/.DS_Store\n M experiments/results/formal_comparison/analysis/latest.json\n M experiments/results/taguchi_tuning/.DS_Store\n D experiments/run_fe_convergence.py\n M experiments/run_formal_comparison.py\n D experiments/run_pre_ablation.py\n M experiments/run_taguchi_tuning.py\n D experiments/tests/test_accepted_move_h_drift_audit.py\n D experiments/tests/test_coupled_reoptimization_audit.py\n D experiments/validate_ablation_variants.py\n D experiments/validate_wip_graph_dual_population_behavior.py\n M results/.DS_Store\n M src/.DS_Store\n D src/algorithms/wip_graph_dual_population.py\n D src/algorithms/wip_graph_dual_population_wo_ac.py\n D src/algorithms/wip_graph_dual_population_wo_hlns.py\n D src/algorithms/wip_graph_dual_population_wo_mgs.py\n D tests/benchmark_hlns_optimizations.py\n D tests/hlns_test_support.py\n M tests/performance_decoder_equivalence.py\n D tests/performance_distance_equivalence.py\n D tests/performance_sis_equivalence.py\n D tests/performance_trajectory_regression.py\n D tests/test_action_event_bridge.py\n D tests/test_active_start_and_parent_selection.py\n D tests/test_cooperation_and_shortage_anchors.py\n D tests/test_core_ps_gate.py\n D tests/test_diagnosis_subproblem_viability.py\n D tests/test_fe_convergence.py\n M tests/test_formal_comparison.py\n M tests/test_formal_external_integration.py\n M tests/test_formal_preflight.py\n D tests/test_full_parameter_defaults.py\n D tests/test_hlns_cleanup.py\n D tests/test_hlns_integration.py\n D tests/test_hlns_paper_ablations.py\n D tests/test_hlns_performance_equivalence.py\n D tests/test_hlns_prefix_validation.py\n D tests/test_hlns_repair.py\n D tests/test_hlns_variants.py\n D tests/test_performance_equivalent_helpers.py\n D tests/test_pre_ablation_hlns.py\n D tests/test_ps_relinking.py\n D tests/test_shortage_sensitivity.py\n D tests/test_sis_active_lever.py\n D tests/test_sis_diagnostic_observer.py\n D tests/test_sis_eta_screen.py\n D tests/test_sis_local_viability.py\n D tests/test_sis_prefix_replay.py\n D tests/test_sis_role_direction.py\n D tests/test_sis_selection_aware.py\n D tests/test_wip_graph_ablation_variants.py\n D tests/test_wip_graph_dual_population.py\n?? experiments/diagnostics/accepted_move_h_drift_audit.py.legacy\n?? experiments/diagnostics/action_event_bridge.py.legacy\n?? experiments/diagnostics/coupled_reoptimization_audit.py.legacy\n?? experiments/diagnostics/diagnosis_subproblem_viability.py.legacy\n?? experiments/diagnostics/shortage_sensitivity.py.legacy\n?? experiments/results/formal_comparison/.DS_Store\n?? experiments/results/formal_comparison/analysis/.DS_Store\n?? experiments/results/formal_comparison/analysis/93f2c100c9773bc78b99/\n?? experiments/results/formal_comparison/figures/93f2c100c9773bc78b99/\n?? experiments/run_fe_convergence.py.legacy\n?? experiments/run_pre_ablation.py.legacy\n?? experiments/tests/test_accepted_move_h_drift_audit.py.legacy\n?? experiments/tests/test_coupled_reoptimization_audit.py.legacy\n?? experiments/validate_ablation_variants.py.legacy\n?? experiments/validate_wip_graph_dual_population_behavior.py.legacy\n?? research/\n?? src/algorithms/wip_dual_population_memetic.py\n?? tests/benchmark_hlns_optimizations.py.legacy\n?? tests/hlns_test_support.py.legacy\n?? tests/performance_distance_equivalence.py.legacy\n?? tests/performance_sis_equivalence.py.legacy\n?? tests/performance_trajectory_regression.py.legacy\n?? tests/test_action_event_bridge.py.legacy\n?? tests/test_active_start_and_parent_selection.py.legacy\n?? tests/test_cooperation_and_shortage_anchors.py.legacy\n?? tests/test_core_ps_gate.py.legacy\n?? tests/test_decoder_provenance.py\n?? tests/test_diagnosis_subproblem_viability.py.legacy\n?? tests/test_fe_convergence.py.legacy\n?? tests/test_full_parameter_defaults.py.legacy\n?? tests/test_hlns_cleanup.py.legacy\n?? tests/test_hlns_integration.py.legacy\n?? tests/test_hlns_paper_ablations.py.legacy\n?? tests/test_hlns_performance_equivalence.py.legacy\n?? tests/test_hlns_prefix_validation.py.legacy\n?? tests/test_hlns_repair.py.legacy\n?? tests/test_hlns_variants.py.legacy\n?? tests/test_performance_equivalent_helpers.py.legacy\n?? tests/test_pre_ablation_hlns.py.legacy\n?? tests/test_ps_relinking.py.legacy\n?? tests/test_shortage_sensitivity.py.legacy\n?? tests/test_sis_active_lever.py.legacy\n?? tests/test_sis_diagnostic_observer.py.legacy\n?? tests/test_sis_eta_screen.py.legacy\n?? tests/test_sis_local_viability.py.legacy\n?? tests/test_sis_prefix_replay.py.legacy\n?? tests/test_sis_role_direction.py.legacy\n?? tests/test_sis_selection_aware.py.legacy\n?? tests/test_wip_dual_population_memetic.py\n?? tests/test_wip_graph_ablation_variants.py.legacy\n?? tests/test_wip_graph_dual_population.py.legacy"
+  },
+  "files_checked": 38213,
+  "changed": [
+    "experiments/run_formal_comparison.py",
+    "experiments/run_taguchi_tuning.py",
+    "tests/performance_decoder_equivalence.py",
+    "tests/test_formal_comparison.py",
+    "tests/test_formal_external_integration.py",
+    "tests/test_formal_preflight.py"
+  ],
+  "expected_new": [
+    "src/algorithms/wip_dual_population_memetic.py",
+    "tests/test_decoder_provenance.py",
+    "tests/test_wip_dual_population_memetic.py"
+  ],
+  "archived": 43,
+  "removed": {
+    "src/algorithms/wip_graph_dual_population.py": "c24d2b5b3e8c986d789f09048da28dfdc4431b797a11704af3360ff147bf6383",
+    "src/algorithms/wip_graph_dual_population_wo_ac.py": "6fa2e81ceccd670ae75662a55ca09f574155cce25a22635ab03039e080c01194",
+    "src/algorithms/wip_graph_dual_population_wo_hlns.py": "eea41234ad6cb0782acf58f01a21ee652ce973bddb93ae24b97670db8e9d1497",
+    "src/algorithms/wip_graph_dual_population_wo_mgs.py": "c845ea0e0947790eae1e5c5de74b890a2bbd858f279206e05790d3208179be10"
+  },
+  "unexpected_changes": [],
+  "unexpected_delta_missing": [],
+  "unexpected_delta_added": [],
+  "moved_content_mismatch": [],
+  "deletion_mismatch": [],
+  "scope": "workspace except .git and research/memetic_v1_validation",
+  "protected": {
+    "experiments/results/formal_comparison/": {
+      "files": 7740,
+      "identical": 7740
+    },
+    "experiments/results/taguchi_tuning/": {
+      "files": 4034,
+      "identical": 4034
+    },
+    "research/": {
+      "files": 2746,
+      "identical": 2746
+    },
+    "data/final_benchmark/instances/": {
+      "files": 96,
+      "identical": 96
+    },
+    "src/solution/": {
+      "files": 9,
+      "identical": 9
+    }
+  },
+  "passed": true
+}

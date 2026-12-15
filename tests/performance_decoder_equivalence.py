@@ -14,7 +14,20 @@ sys.path.insert(0, str(ROOT))
 
 from src.solution.decoder import StageBufferWIPScheduler
 from src.solution.encoder import Encoder
-from performance_trajectory_regression import canonical
+import dataclasses
+
+
+def canonical(value):
+    if dataclasses.is_dataclass(value):
+        return tuple((field.name, canonical(getattr(value, field.name)))
+                     for field in dataclasses.fields(value))
+    if isinstance(value, dict):
+        return tuple((canonical(key), canonical(item)) for key, item in value.items())
+    if isinstance(value, (list, tuple)):
+        return tuple(canonical(item) for item in value)
+    if isinstance(value, (set, frozenset)):
+        return tuple(sorted((canonical(item) for item in value), key=repr))
+    return value
 
 
 def load_baseline(path):

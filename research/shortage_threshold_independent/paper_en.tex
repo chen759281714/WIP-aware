@@ -1,0 +1,20 @@
+% Journal-ready fragment. Requires amsmath and booktabs.
+\subsection{Independent sensitivity analysis of the low-WIP reference}
+
+We assessed the discriminating power of the low-WIP reference on a fresh stratified sample. The original generation pool comprised 96 size, load, and buffer strata, with 100 physical instances per stratum. We excluded the physical fingerprints of all 96 formal benchmark instances and all 192 candidates used in the preceding Shortage study. The two exclusion lists shared one physical instance. A fingerprint was computed from the normalized operation data, machine eligibility and processing times, buffer capacities, and initial inventories. We sampled two distinct eligible instances per stratum without replacement using a frozen master seed (20261130). This sampling used the original generation manifest and physical instance data only.
+
+For each instance, the existing encoder generated 40 random operation sequences with eligible machine assignments. All 7,680 schedules were valid, and no instance contained duplicate encodings. We evaluated all references on the same buffer trajectory for each schedule. Let $C_b$ denote the capacity and $W_b(t)$ the number of released but unconsumed jobs in buffer $b$. We used
+\[
+\begin{aligned}
+  L_b(\alpha) &= \max\{1,\lceil\alpha C_b\rceil\}, \\
+  S_\alpha &= \sum_b\int_{a_b}^{e_b}\big[L_b(\alpha)-W_b(t)\big]_+\,dt,
+       \qquad \alpha\in\{0.25,1/3,0.50\},
+\end{aligned}
+\]
+where $a_b$ is the theoretical earliest supply time (zero for initially stocked buffers), and $e_b$ is the last withdrawal, with an empty window if no withdrawal occurs. On the same windows, we computed the unweighted empty time $E_0$. At $\alpha=1/3$, we separated Shortage into the reference-weighted empty contribution $S_0$ and the deficit under strictly positive inventory $S_+$. The decomposition and the independent evaluation of $S_{1/3}$ matched the implementation exactly at all 38,400 buffer--schedule records.
+
+\input{threshold_table.tex}
+
+All 192 instances had nonconstant $S_{1/3}$ values. The mean numbers of distinct values among 40 schedules were 39.589 for $E_0$ and 39.802 for $S_{1/3}$. The mean schedule-level share of $S_+$ was 24.30\%, with positive contributions in 135 instances. This share averaged 1.4\%, 29.0\%, and 42.5\% for buffer classes B1, B2, and B3, respectively. In the other 57 instances all one-third integer references were one, yielding $S_{1/3}=S_0=E_0$. Compared with $E_0$, the one-third reference changed the makespan--Shortage nondominated membership in 100 of 192 instances. The same count was observed relative to $S_0$, indicating that the positive-stock component changes evaluation preferences beyond weighting empty time.
+
+Table~\ref{tab:low-wip-sensitivity} reports means of within-instance statistics. The strict reversal fraction omits pairs tied by either criterion. For 25\% versus one third, 121 instances had identical integer references in every buffer. Restricting the analysis to the remaining 71, mean Spearman correlation was 0.968 and the mean reversal fraction was 6.30\%; nondominated members changed in 41 instances. At one third versus 50\%, these values were 0.974, 5.65\%, and 92 of 192, respectively. Thus, the reference ratios produce broadly similar rankings with material changes for some instances and decisions at the nondominated boundary. The results support the one-third reference as a reproducible modeling convention for this generated instance family. The experimental endpoints measure evaluation behavior on fixed random schedules; the data do not identify an optimal inventory reference or establish effects on machine starvation or production interruptions.
