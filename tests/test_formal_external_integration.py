@@ -13,7 +13,7 @@ from experiments import run_formal_comparison as f
 class IntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=tempfile.TemporaryDirectory(prefix='formal-eight-test-')
+        cls.tmp=tempfile.TemporaryDirectory(prefix='formal-external-test-')
         cls.root=Path(cls.tmp.name)
         cls.params={
             'nsga2':dict(population_size=6,crossover_probability=.9,mutation_probability=.1),
@@ -94,7 +94,8 @@ class IntegrationTests(unittest.TestCase):
         if not (root/'config.json').exists():self.skipTest('本地无历史正式记录')
         c=json.loads((root/'config.json').read_text())
         c.update(output=str(root),instance_dir=str(f.ROOT/'data/final_benchmark/instances'))
-        for alg in f.LEGACY_ALGORITHMS:
+        self.assertEqual(set(c['run_algorithms']), set(f.REGISTRY))
+        for alg in c['run_algorithms']:
             t=dict(algorithm=alg,instance=c['instances'][0],seed=c['seeds'][0])
             r=f.load_record(t,c)
             self.assertEqual(r['identity'],f.source_identity(t,c))
@@ -109,7 +110,7 @@ class IntegrationTests(unittest.TestCase):
             r=f.load_record(t,c)
             self.assertEqual([s['fe'] for s in r['convergence']],[2000,2003])
             summary.append({**t,'fe':r['actual_fe'],'archive_size':r['archive_size']})
-        Path('/private/tmp/integration-boundary-summary.json').write_text(json.dumps(summary,indent=2))
+        (self.root/'integration-boundary-summary.json').write_text(json.dumps(summary,indent=2))
 
     def test_historical_read_only(self):
         for task in f.tasks(self.config, list(f.LEGACY_ALGORITHMS)):

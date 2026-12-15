@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 # ==================== 用户配置区 ====================
 MODE = "run"  # 可选模式：run（运行）、analyze（分析）、all（先运行再分析）
 SELECTED_ALGORITHMS = ["nsga2", "moead", "spea2", "mpmoga"]
-ANALYSIS_ALGORITHMS = ["full", "nsga2", "moead", "spea2", "mpmoga"]  # 主对比；None 表示沿用运行集合
+ANALYSIS_ALGORITHMS = None  # 默认沿用运行集合，当前为四个外部算法
 INSTANCE_DIR = "data/final_benchmark/instances"
 SELECTED_INSTANCES = None  # 可指定不含扩展名的实例名称，或以 .json 结尾的文件名；None 表示全部实例
 EXPECTED_INSTANCE_COUNT = 96
@@ -47,8 +47,6 @@ CONVERGENCE_INTERVAL_FE = 2000
 PLOT_INSTANCES = ["WIPHFSP_S1_P1_B1"]
 MAKE_FIGURES = True
 # 新增算法运行时可选 SELECTED_ALGORITHMS=["nsga2","moead","spea2","mpmoga"]。
-# 八算法联合分析配置（不会自动运行优化）：
-# ANALYSIS_ALGORITHMS=["full","wo_mgs","wo_hlns","wo_ac","nsga2","moead","spea2","mpmoga"]
 EXTERNAL_PARAMETERS = {
     "nsga2": dict(population_size=100,crossover_probability=.9,mutation_probability=.1),
     "moead": dict(population_size=100,crossover_probability=.9,mutation_probability=.1,

@@ -58,4 +58,6 @@ class MetricTests(unittest.TestCase):
                 f.setup()
             task = dict(algorithm=name, instance="WIPHFSP_S1_P1_B1", seed=10)
             cfg = f.setup()
-            self.assertEqual(f.load_record(task, cfg)["identity"], f.source_identity(task, cfg))
+            self.assertNotIn(name, cfg["analysis_algorithms"])
+            with self.assertRaises(ValueError):
+                f.run_task(task, cfg)
