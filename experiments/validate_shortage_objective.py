@@ -36,7 +36,7 @@ from src.solution.encoder import Encoder
 
 
 DEFAULT_INSTANCES_DIR = PROJECT_ROOT / "data" / "final_benchmark" / "instances"
-DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "results" / "shortage_validation"
+DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "experiments" / "results" / "shortage_validation"
 DEFAULT_SAMPLES = 500
 DEFAULT_MASTER_SEED = 20260921
 K_MATCHED = 20

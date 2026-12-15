@@ -97,7 +97,7 @@ def archives(config):
 
 def main():
     config = extended.configuration()
-    source = extended.ROOT / "results/shortage_validation/solution_samples.csv"
+    source = extended.ROOT / "experiments/results/shortage_validation/solution_samples.csv"
     with source.open() as stream:
         historical = {(r["instance_id"], int(r["sample_index"])): r for r in csv.DictReader(stream)}
     inputs = {instance: extended.formal.validate_instance(Path(config["instance_dir"]) / (instance + ".json"))
