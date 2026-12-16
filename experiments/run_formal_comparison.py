@@ -39,7 +39,7 @@ FE_MAX = 40000
 PROPOSED_PARAMS = None
 USE_MULTIPROCESSING = True
 MAX_WORKERS = 60
-RESULTS_DIR = "experiments/results/formal_comparison"
+RESULTS_DIR = "experiments/results/formal_comparison_p1"
 SKIP_COMPLETED = True
 HV_REFERENCE_POINT = (1.1, 1.1)
 SAVE_CONVERGENCE = True
@@ -251,11 +251,11 @@ def setup():
     if tuple(HV_REFERENCE_POINT) != (1.1, 1.1):
         raise ValueError("Formal HV reference must be (1.1,1.1)")
     directory, output = resolve(INSTANCE_DIR), resolve(RESULTS_DIR)
-    allowed = ROOT / "experiments/results/formal_comparison"
+    allowed = ROOT / "experiments/results/formal_comparison_p1"
     # 测试可使用仓库外的临时目录，但不得写入仓库中的历史实验结果目录。
     if output == ROOT or ROOT in output.parents:
         if output != allowed and allowed not in output.parents:
-            raise ValueError("Repository output must be inside formal_comparison")
+            raise ValueError("Repository output must be inside formal_comparison_p1")
     available = sorted(directory.glob("*.json"))
     if SELECTED_INSTANCES is None:
         if len(available) != EXPECTED_INSTANCE_COUNT:

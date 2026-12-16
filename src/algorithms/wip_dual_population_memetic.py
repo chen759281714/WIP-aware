@@ -77,51 +77,6 @@ class Individual:
                     origin=self.origin, code=fingerprint(self.key))
 
 
-class _FIFOScan:
-    """只重排同一缓冲竞争空位的槽位；释放时仍写回公共解码器原字典。"""
-    def __init__(self, blocked, free_at, buffers):
-        self.blocked, self.free_at, self.buffers = blocked, free_at, buffers
-
-    def __setitem__(self, key, value):
-        self.blocked[key] = value
-
-    def items(self):
-        items = []
-        groups = defaultdict(list)
-        for machine, op in self.blocked.items():
-            if op is not None:
-                buf = self.buffers[op.buffer_out]
-                if len(buf.content) < buf.capacity:
-                    groups[op.buffer_out].append(len(items))
-                    items.append((machine, op))
-        for b, slots in groups.items():
-            free = self.buffers[b].capacity - len(self.buffers[b].content)
-            if free < len(slots):
-                waiting = [items[i] for i in slots]
-                winners = sorted(waiting, key=lambda x: (
-                    self.free_at[x[0]], str(x[1].job), x[1].op_idx))[:free]
-                ordered = winners + [x for x in waiting if x not in winners]
-                for i, pair in zip(slots, ordered):
-                    items[i] = pair
-        return items
-
-
-class P1Scheduler(StageBufferWIPScheduler):
-    def decode(self, os_seq, ms_map=None, return_provenance=False):
-        if ms_map is None:
-            raise ValueError("P1 评价必须显式指定完整 MS")
-        return super().decode(os_seq, ms_map, return_provenance)
-
-
-    def _release_blocked_if_possible(self, t, blocked, machine_free_at, schedule,
-                                     buffer_trace, schedule_index=None, provenance=None,
-                                     trigger_start_event_id=None, trigger_buffer_id=None):
-        scan = _FIFOScan(blocked, machine_free_at, self.buffers)
-        return super()._release_blocked_if_possible(
-            t, scan, machine_free_at, schedule, buffer_trace, schedule_index,
-            provenance, trigger_start_event_id, trigger_buffer_id)
-
-
 # 仅对精修中心重放真实微事件，不重新裁决调度、不调用第二次解码。
 def operation(event):
     return event.job, event.op_idx
@@ -588,7 +543,7 @@ class Evaluator:
         self.enc = Encoder(operations, rng)
         self.index = self.enc.ms_index_order
         self.positions = {v: i for i, v in enumerate(self.index)}
-        self.decoder = P1Scheduler(operations, buffers)
+        self.decoder = StageBufferWIPScheduler(operations, buffers, require_ms=True)
         self.limit, self.fe, self.decodes, self.failures = limit, 0, 0, 0
 
     def random_key(self):

@@ -97,8 +97,14 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(set(c['run_algorithms']), set(f.REGISTRY))
         for alg in c['run_algorithms']:
             t=dict(algorithm=alg,instance=c['instances'][0],seed=c['seeds'][0])
-            r=f.load_record(t,c)
-            self.assertEqual(r['identity'],f.source_identity(t,c))
+            # 旧原始记录仍须通过原 P0 源码身份和完整校验，但不得作为 P1 复用。
+            expected=f.source_identity(t,c)
+            expected['sources']['src/solution/decoder.py']='a0c025e5128c6e73ece8a58e891dca8277ecc1b278a3834956552c3d68766fb7'
+            f.validate_record(json.loads(f.raw_path(t,c).read_text()),expected)
+            with self.assertRaisesRegex(ValueError,'身份冲突'):
+                f.load_record(t,c)
+        with patch.object(f,'RESULTS_DIR',str(root)), self.assertRaises(ValueError):
+            f.setup()
 
     def test_external_2000_boundary(self):
         c=copy.deepcopy(self.config);c.update(output=str(self.root/'boundary'),fe_max=2003,

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple, Any, Set
 
@@ -83,8 +84,41 @@ class BlockedOperation:
     complete_event_id: Optional[int] = None
 
 
+class _ReadyIndex:
+    """每个 OS 位只属于一台指定机器。available 是所有空闲机器的就绪位并集。"""
+
+    def __init__(self, order, ms, ranks, machines, operations, buffers):
+        self.order, self.ms, self.ranks = order, ms, ranks
+        self.waiting = dict.fromkeys(machines, 0)
+        self.busy = set()
+        self.pending = []
+        self.available = 0
+        for job, ops in operations.items():
+            if ops:
+                bid = ops[0].get("buffer_in")
+                if bid is None or job in buffers[bid].content:
+                    self.enqueue((job, 0))
+
+    def enqueue(self, key):
+        machine = self.ms[key]
+        bit = 1 << self.ranks[key]
+        self.waiting[machine] |= bit
+        if machine not in self.busy:
+            self.available |= bit
+
+    def start(self, job, op_idx, machine):
+        # 开工使整台机器暂时不可选，其余就绪工序仍保留在机器队列中。
+        self.available &= ~self.waiting[machine]
+        self.waiting[machine] ^= 1 << self.ranks[job, op_idx]
+        self.busy.add(machine)
+
+    def release(self, machine):
+        self.busy.remove(machine)
+        self.available |= self.waiting[machine]
+
+
 class StageBufferWIPScheduler:
-    """Finite-buffer WIP scheduler with blocking and starving.
+    """P1 FIFO finite-buffer WIP scheduler with blocking and starving.
 
     OS is a precedence-preserving explicit operation-priority sequence:
     - every gene is a unique ``(job_id, op_idx)`` tuple;
@@ -103,7 +137,8 @@ class StageBufferWIPScheduler:
     buffer traces retain ordered ``(time, level, action, job)`` events.
     """
 
-    def __init__(self, operations: Dict[str, List[Dict[str, Any]]], buffers: Dict[str, Dict[str, Any]]):
+    def __init__(self, operations: Dict[str, List[Dict[str, Any]]], buffers: Dict[str, Dict[str, Any]],
+                 *, require_ms: bool = False):
         """
         参数说明：
         operations[job] = 工序列表
@@ -117,6 +152,7 @@ class StageBufferWIPScheduler:
             可选包含：
             - init_content: 初始 content（job_id 列表/集合），默认空
         """
+        self.require_ms = require_ms
         self.operations = operations
         self.buffers_def = buffers
 
@@ -132,6 +168,16 @@ class StageBufferWIPScheduler:
 
         # 运行时缓冲区（每次 decode 前重置）
         self.buffers: Dict[str, Buffer] = {}
+
+        # 非标准输入（例如预存物料、工艺中断）仍走原逐工件检查。
+        self._linked = not any(b.get("init_content") for b in buffers.values()) and all(
+            all(int(pt) > 0 for pt in op["machines"].values())
+            and (not i or (op.get("buffer_in") is not None
+                           and op["buffer_in"] == seq[i-1].get("buffer_out")))
+            for seq in operations.values() for i, op in enumerate(seq)
+        )
+        self._ready_index = None
+        self._blocked_by_buffer = None
 
     # =========================
     # 初始化/工具函数
@@ -341,22 +387,24 @@ class StageBufferWIPScheduler:
         - buffer_trace: dict[buffer_id] = [(t, level, action, job), ...]
         """
         
-        # Validate the complete static priority sequence before runtime setup.
+        if self.require_ms and ms_map is None:
+            raise ValueError("P1 评价必须显式指定完整 MS")
+        self._blocked_by_buffer = defaultdict(set)
+        try:
+            return self._decode(os_seq, ms_map, return_provenance)
+        finally:
+            self._ready_index = self._blocked_by_buffer = None
+
+    def _decode(self, os_seq, ms_map, return_provenance):
         priority_rank = self._validate_os(os_seq)
 
         if ms_map is not None:
             self._validate_ms_map(ms_map)
 
-        # Per-decode immutable lookups only; availability remains checked live.
-        selection_data = None
-        if ms_map is not None:
-            selection_data = {
-                job: [((job, i), ms_map[(job, i)], op.get("buffer_in", None))
-                      for i, op in enumerate(ops)]
-                for job, ops in self.operations.items()
-            }
-        
         self._reset_buffers()
+        if self._linked and ms_map is not None:
+            self._ready_index = _ReadyIndex(os_seq, ms_map, priority_rank,
+                                            self.machines, self.operations, self.buffers)
         provenance = DecodeProvenance() if return_provenance else None
 
         # -------- 工件状态 --------
@@ -440,7 +488,6 @@ class StageBufferWIPScheduler:
                     machine_free_at=machine_free_at,
                     blocked=blocked,
                     ms_map=ms_map,
-                    selection_data=selection_data,
                 )
 
                 if cand is None:
@@ -500,14 +547,28 @@ class StageBufferWIPScheduler:
         machine_free_at: Dict[str, int],
         blocked: Dict[str, Optional[BlockedOperation]],
         ms_map: Optional[Dict[Tuple[str, int], str]],
-        selection_data: Optional[Dict[str, list]] = None,
     ) -> Optional[Tuple[str, int, str]]:
-        """Select the highest-priority feasible next operation.
+        """从所有空闲机器的候选并集中取 OS 优先级最高的工序。"""
+        if self._ready_index is None:
+            return self._scan_startable(priority_rank, t, job_next, job_done,
+                                        machine_free_at, blocked, ms_map)
+        idx = self._ready_index
+        if idx.pending:
+            for key in idx.pending:
+                job, i = key
+                if job not in self.buffers[self.operations[job][i]["buffer_in"]].content:
+                    raise RuntimeError(f"P1 释放后未找到在库工件 {key}")
+                idx.enqueue(key)
+            idx.pending.clear()
+        mask = idx.available
+        if not mask:
+            return None
+        key = idx.order[(mask & -mask).bit_length() - 1]
+        return key[0], key[1], ms_map[key]
 
-        At most one next operation per unfinished job is inspected. A candidate
-        must have an available selected machine and, when applicable, its exact
-        job item in the input buffer.
-        """
+    def _scan_startable(self, priority_rank, t, job_next, job_done, machine_free_at,
+                        blocked, ms_map):
+        """自动选机或非标准初始库存需要现场判断，解阻仍统一按 P1。"""
         best_candidate: Optional[Tuple[str, int, str]] = None
         best_rank = float("inf")
         operations = self.operations
@@ -521,27 +582,9 @@ class StageBufferWIPScheduler:
             if op_idx >= len(job_ops):
                 continue
 
-            if selection_data is not None:
-                op_key, machine, buffer_in = selection_data[job][op_idx]
-                if blocked[machine] is not None or machine_free_at[machine] > t:
-                    continue
-            else:
-                op_key = (job, op_idx)
-                op = job_ops[op_idx]
-                if ms_map is not None:
-                    machine = ms_map[op_key]
-                    if blocked[machine] is not None or machine_free_at[machine] > t:
-                        continue
-                else:
-                    machine = self._choose_machine(
-                        job=job,
-                        op_idx=op_idx,
-                        ms_map=None,
-                        t=t,
-                        machine_free_at=machine_free_at,
-                        blocked=blocked,
-                    )
-                buffer_in = op.get("buffer_in", None)
+            op_key = (job, op_idx)
+            machine = self._choose_machine(job, op_idx, ms_map, t, machine_free_at, blocked)
+            buffer_in = job_ops[op_idx].get("buffer_in")
             if machine is None:
                 continue
 
@@ -623,6 +666,8 @@ class StageBufferWIPScheduler:
             schedule_index[(job, op_idx)] = record
 
         job_next[job] += 1
+        if self._ready_index is not None:
+            self._ready_index.start(job, op_idx, machine)
         return True, end_time
 
     def _finish_op_try_release(
@@ -675,11 +720,18 @@ class StageBufferWIPScheduler:
             self._update_release_time(schedule, job, op_idx, t, schedule_index)
         else:
             blocked[machine] = BlockedOperation(job, buffer_out, op_idx, machine, complete_id)
+            self._blocked_by_buffer[buffer_out].add(machine)
 
     def _record_release(self, provenance: Optional[DecodeProvenance], t: int,
                         job: str, op_idx: int, machine: str,
                         trigger_start_event_id: Optional[int] = None,
                         trigger_buffer_id: Optional[str] = None) -> Optional[int]:
+        if self._ready_index is not None:
+            self._ready_index.release(machine)
+            # 普通入库和解阻入库都在 release 后同步完成。直到下一次派工
+            # 检查确认物料确实已入库，才允许后继工序参加全局竞争。
+            if op_idx + 1 < len(self.operations[job]):
+                self._ready_index.pending.append((job, op_idx + 1))
         if provenance is None:
             return None
         release_id = provenance.operation_event(t, "release", job, op_idx, machine)
@@ -690,6 +742,28 @@ class StageBufferWIPScheduler:
                             buffer_id=trigger_buffer_id)
         provenance._machine_release[machine] = release_id
         return release_id
+
+    def _fifo_admissions(self, pairs, machine_free_at):
+        """只有等待者多于空位时才按完工时刻、字符串工件号、工序号仲裁。"""
+        items = []
+        groups = defaultdict(list)
+        for machine, op in pairs:
+            if op is None:
+                continue
+            buf = self.buffers[op.buffer_out]
+            if len(buf.content) < buf.capacity:
+                groups[op.buffer_out].append(len(items))
+                items.append((machine, op))
+        for bid, slots in groups.items():
+            buf = self.buffers[bid]
+            free = buf.capacity - len(buf.content)
+            if free < len(slots):
+                # 仅重排本缓冲的槽位，保留跨缓冲事件顺序。
+                ordered = sorted((items[i] for i in slots), key=lambda x: (
+                    machine_free_at[x[0]], str(x[1].job), x[1].op_idx))
+                for i, pair in zip(slots, ordered):
+                    items[i] = pair
+        return items
 
     def _release_blocked_if_possible(
         self,
@@ -709,9 +783,17 @@ class StageBufferWIPScheduler:
         - machine_free_at[m] = t
         - 更新该工序 release = t
         """
-        for m, blk in list(blocked.items()):
-            if blk is None:
-                continue
+        # 完工不产生空位。每次开工至多取一件，且取件后立即解阻，
+        # 所以在下一次派工前只有该输入缓冲可能存在可释放的等待者。
+        if self._blocked_by_buffer is not None:
+            waiting = self._blocked_by_buffer.get(trigger_buffer_id)
+            if not waiting:
+                return
+            pairs = ((m, blocked[m]) for m in sorted(waiting))
+        else:
+            # 独立检查多缓冲现场时，保留原机器槽位的跨缓冲顺序。
+            pairs = blocked.items()
+        for m, blk in self._fifo_admissions(pairs, machine_free_at):
             job, buffer_out, op_idx = blk.job, blk.buffer_out, blk.op_idx
             buf = self.buffers[buffer_out]
             if len(buf.content) < buf.capacity:
@@ -727,6 +809,8 @@ class StageBufferWIPScheduler:
                     provenance._item_source[(buffer_out, job)] = release_id
 
                 blocked[m] = None
+                if self._blocked_by_buffer is not None:
+                    self._blocked_by_buffer[buffer_out].remove(m)
                 machine_free_at[m] = t
                 self._update_release_time(schedule, job, op_idx, t, schedule_index)
 

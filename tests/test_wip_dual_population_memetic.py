@@ -87,6 +87,31 @@ class Acceptance(unittest.TestCase):
         self.assertTrue(all(c == r for _, _, c, r in p.rows.values()))
         self.assertLess(p.rows['A', 1][1], p.rows['B', 1][1])
 
+    def test_dispatch_index_and_fifo_reuse(self):
+        # 同一实例反复切换 OS/MS、事件开关。每个派工点（包括失败）
+        # 与公共扫描在当前真实 FIFO 状态下的选择逐次比较。
+        ops, buffers = smoke.small()
+        dec = m.StageBufferWIPScheduler(ops, buffers)
+        select = dec._select_startable
+        calls = []
+
+        def checked(**state):
+            choice = select(**state)
+            expected = dec._scan_startable(**state)
+            self.assertEqual(choice, expected)
+            calls.append(choice)
+            return choice
+
+        enc = m.Encoder(ops, random.Random(73))
+        with patch.object(dec, "_select_startable", checked):
+            for _ in range(8):
+                order = enc.generate_random_os()
+                ms = enc.build_ms_map(enc.generate_random_ms())
+                result = dec.decode(order, ms, True)
+                self.assertEqual(result[:3], dec.decode(order, ms))
+                self.assertIsNone(calls[-1])
+        self.assertEqual(sum(x is not None for x in calls), 16 * 8)
+
     def test_T05_frozen(self):
         with redirect_stdout(io.StringIO()):
             result = regression.run()
@@ -101,10 +126,9 @@ class Acceptance(unittest.TestCase):
                   (5, 1, 'take', 'A'), (8, 0, 'take', 'B')], 7),
             (['A'], [(0, 1, 'init', None), (4, 0, 'take', 'A')], 4)]:
             buf = {'b': dict(capacity=4, init_content=initial)}
-            for cls in (m.P1Scheduler, m.StageBufferWIPScheduler):
-                stats = cls(ops, buf).analyze([], {'b': events}, 12)['shortage']
-                self.assertEqual(stats['per_buffer_shortage_area']['b'], expected)
-                self.assertEqual(stats['per_buffer_active_start']['b'], 0 if initial else 2)
+            stats = m.StageBufferWIPScheduler(ops, buf).analyze([], {'b': events}, 12)['shortage']
+            self.assertEqual(stats['per_buffer_shortage_area']['b'], expected)
+            self.assertEqual(stats['per_buffer_active_start']['b'], 0 if initial else 2)
 
     def test_T07_graph(self):
         p = fifo()
@@ -429,8 +453,9 @@ class Acceptance(unittest.TestCase):
 
     def test_T32_entry_points(self):
         from experiments import run_formal_comparison as f
-        for script in ('run_taguchi_tuning.py', 'taguchi_cross_round.py'):
-            self.assertFalse((f.ROOT / 'experiments' / script).exists())
+        from experiments import run_taguchi_tuning as tuning
+        self.assertIs(tuning.mem.run_memetic, m.run_memetic)
+        self.assertFalse((f.ROOT / 'experiments/taguchi_cross_round.py').exists())
         self.assertFalse(set(f.REGISTRY) & f.LEGACY_ALGORITHMS)
         for path in f.HISTORICAL_HASHES:
             self.assertFalse((f.ROOT/path).exists())

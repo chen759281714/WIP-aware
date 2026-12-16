@@ -76,6 +76,25 @@ class AlgorithmsTests(unittest.TestCase):
                 m,s,t=decoder.decode(a.os_seq,a.ms_map)
                 self.assertEqual(out.objectives,(m,decoder.analyze(s,t,m)['shortage']['total_shortage_area']))
 
+    def test_all_external_evaluators_use_fifo(self):
+        # z 在 t=10 取走 F，B 比 A 更早完工，但 A 的机器编号更小。
+        for duration, winner in ((4, 'B'), (3, 'A')):
+            ops = {j: [dict(machines={j: t}, buffer_out='b'),
+                       dict(machines={'z': 9 if j == 'H' else 1}, buffer_in='b')]
+                   for j, t in zip('HFBA', (1, 2, 3, duration))}
+            data = dict(operations=ops, buffers={'b': dict(capacity=1)})
+            order = [(j, i) for i in (0, 1) for j in 'HFAB']
+            ms = {(j, i): j if not i else 'z' for j, i in order}
+            for cls in CLASSES:
+                algo = optimizer(cls, data)
+                self.assertIs(type(algo.decoder), StageBufferWIPScheduler)
+                with patch.object(algo.decoder, 'analyze', wraps=algo.decoder.analyze) as stats:
+                    algo.evaluate(Solution(order, ms))
+                    events = stats.call_args.args[1]['b']
+                    self.assertEqual([job for t, _, act, job in events
+                                      if t == 10 and act == 'put'], [winner])
+                self.assertEqual(algo.decoder.decode(order)[2]['b'], events)
+
     def test_sorting_crowding_selection(self):
         pop=artificial([(1,3),(2,2),(3,1),(4,4),(2,2)])
         self.assertEqual(set(fronts(pop)[0]),{0,1,2,4})
