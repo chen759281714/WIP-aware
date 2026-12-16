@@ -29,7 +29,7 @@ from src.solution.encoder import Encoder
 # ==================== 用户配置区 ====================
 MODE = "run"                     # run 运行及续跑，plot 只分析和绘图
 ROUND_NAME = "round1"            # 更改实验设计时请使用新轮次
-MAX_WORKERS = 4                  # 可随时调整，不影响任务身份
+MAX_WORKERS = 50                  # 可随时调整，不影响任务身份
 FE_MAX = 40000
 RECORD_INTERVAL = 2000
 SEEDS = [0, 1, 2, 3, 4]
