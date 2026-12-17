@@ -1,4 +1,4 @@
-"""V1.0 的 T01–T32。历史基线只用于回归，不参与搜索。"""
+"""V1.1 的 T01–T32。历史基线只用于回归，不参与搜索。"""
 import gzip
 import json
 import importlib
@@ -278,19 +278,118 @@ class Acceptance(unittest.TestCase):
         key = ev.random_key()
         self.assertEqual(m.mutate(key, ev, self.r), (key, 'none'))
 
+    def test_initial_duplicates_are_local_and_free(self):
+        h = engine()
+        keys = [h.ev.random_key() for _ in range(4)]
+        self.assertEqual(len(set(keys)), 4)
+        with patch.object(h.ev, 'random_key', side_effect=([keys[0]] + keys)*2):
+            h.initialize()
+        self.assertEqual(h.ev.fe, 8)
+        self.assertEqual(h.ev.decodes, 8)
+        for i, side in enumerate("MS"):
+            self.assertEqual([x.key for x in h.pop[i]], keys)
+            self.assertEqual(h.initialization[side], dict(attempts=5, rejected=1, evaluated=4))
+
+    def test_initial_space_exhausted(self):
+        h = engine()
+        with patch.object(h.ev, 'random_key', return_value=h.ev.random_key()) as key:
+            with self.assertRaisesRegex(RuntimeError, '初始化.*400.*1/4'):
+                h.initialize()
+        self.assertEqual((key.call_count, h.ev.fe), (400, 1))
+
     def test_T19_genetic_slots(self):
-        for pc in (0, 1):
-            h = engine(16, cfg=m.Config(4, pc, 0, 0, 4, 1))
-            with patch.object(m, 'crossover', wraps=m.crossover) as cross:
-                z = h.run()
-                self.assertEqual(cross.call_count, 4*pc)
-            self.assertEqual(z['complete_generations'], 1)
-            for i in 'MS':
-                row = z['generations'][0][i]
-                self.assertEqual((row['pairs'], row['children'], row['fe']), (2, 4, 4))
-                self.assertEqual(row['crossovers'], 2*pc)
-                if not pc:
-                    self.assertGreaterEqual(row['duplicate_slots'], 4)
+        # 无遗传操作且禁用精修时，两个种群各尝试 10N 次配对后报零进展。
+        h = engine(16, cfg=m.Config(4, 0, 0, 0, 4, 1))
+        with patch.object(m, 'crossover') as cross, patch.object(m, 'mutate') as mutate, \
+             patch.object(h, 'offspring', wraps=h.offspring) as generate:
+            with self.assertRaisesRegex(RuntimeError, '零 FE.*8/16'):
+                h.run()
+        cross.assert_not_called()
+        mutate.assert_not_called()
+        self.assertEqual(generate.call_count, 2)
+        for call in generate.call_args_list:
+            z = call.args[1]
+            self.assertEqual((z['pairs'], z['direct_copies'], z['rejected_parent']), (40, 80, 80))
+            self.assertEqual((z['children'], z['offspring_stop'], z['pair_limit_hits']), (0, 'pair_limit', 1))
+            self.assertIsNone(z['accepted_mutation_rate'])
+        self.assertEqual(h.ev.fe, 8)
+
+    def test_pair_limit_allows_local_progress(self):
+        h = engine(20, cfg=m.Config(4, 0, 0, 1, 1, 1))
+        r = h.run()
+        self.assertGreaterEqual(r['complete_generations'], 1)
+        self.assertEqual(r['fe'], 20)
+        for row in r['generations']:
+            for side in 'MS':
+                if side in row:
+                    z = row[side]
+                    self.assertEqual((z['offspring_stop'], z['children'], z['population_unique']),
+                                     ('pair_limit', 0, 4))
+                    self.assertEqual(z['local_fe'], z['fe'])
+
+    def test_same_pair_and_current_generation_only(self):
+        h = engine(cfg=m.Config(4, 1, 0, 0, 1, 1))
+        h.initialize()
+        parent = h.pop[0][0].key
+        a, b, c, d = [x.key for x in h.pop[1]]
+        self.assertFalse({a,b,c,d} & {x.key for x in h.pop[0]})
+        h.shared = h.pop[1][:]
+        stats = m.counters(0)
+        with patch.object(m, 'crossover', side_effect=[(parent, parent), (a, a), (a, b), (c, d)]):
+            children = h.offspring(0, stats, 1)
+        self.assertEqual([x.key for x in children], [a,b,c,d])
+        self.assertEqual((h.ev.fe, h.ev.decodes), (12, 12))
+        self.assertEqual((stats['rejected_parent'], stats['rejected_child'], stats['checked']), (2,2,8))
+        self.assertEqual((stats['offspring_stop'], stats['pairs'], stats['crossovers']), ('full',4,4))
+        self.assertEqual((stats['accepted_crossover_rate'], stats['accepted_mutation_rate']), (1,0))
+        # 未进入本侧 P 的上一代编码仍须重新评价。
+        with patch.object(m, 'crossover', side_effect=[(a,b), (c,d)]):
+            h.offspring(0, m.counters(0), 2)
+        self.assertEqual(h.ev.fe, 16)
+
+    def test_last_slot_and_last_fe(self):
+        for limit, expected, reason, field in [(9,1,'fe_limit','unchecked_fe'),
+                                               (20,4,'full','unchecked_slots')]:
+            h = engine(limit, cfg=m.Config(4, 1, 0, 0, 1, 1))
+            h.initialize()
+            a,b,c,d = [x.key for x in h.pop[1]]
+            stats = m.counters(0)
+            with patch.object(m, 'crossover', side_effect=[(a,a), (b,c), (d,a)]):
+                children = h.offspring(0, stats, 1)
+            self.assertEqual((len(children), h.ev.fe, stats[field]), (expected,8+expected,1))
+            self.assertEqual(stats['offspring_stop'], reason)
+            self.assertEqual(stats['candidates'], stats['checked']+1)
+
+    def test_partial_q_at_pair_limit(self):
+        h = engine(cfg=m.Config(4, 1, 0, 0, 1, 1))
+        h.initialize()
+        k = h.pop[1][0].key
+        with patch.object(m, 'crossover', return_value=(k,k)):
+            generated, z = h.search(0, 1)
+        self.assertEqual((len(generated),z['rejected_child'],z['fe']), (1,79,1))
+        self.assertEqual((z['population_unique'], z['complete'], z['offspring_stop']), (4,True,'pair_limit'))
+
+    def test_stable_unique_and_inconsistent_targets(self):
+        a = point('a', 1, 2)
+        b = point('b', 1, 2)
+        c = m.Individual((a.key[0], ('other',)), a.objectives, None, 'different MS')
+        self.assertEqual(m.unique_competitors([a,b,point('a',1,2),c,b]), [a,b,c])
+        with self.assertRaisesRegex(ValueError, '同一编码目标不一致'):
+            m.unique_competitors([a,point('a',2,1)])
+
+    def test_local_duplicates_reach_archive_before_survivor_filtering(self):
+        h = engine(10, cfg=m.Config(4, 0, 0, .5, 1, 1))
+        def repeat(center, i, stats, generation):
+            stats['local_fe'] += 1
+            return [h.ev.evaluate(h.pop[i][0].key, 'local-copy')], True
+        with patch.object(h, 'local', repeat), patch.object(m, 'archive', wraps=m.archive) as save, \
+             patch.object(m, 'environmental', wraps=m.environmental) as select:
+            r = h.run()
+        z = r['generations'][0]['M']
+        self.assertEqual((z['environmental_input'],z['environmental_unique'],z['environmental_removed']), (6,4,2))
+        self.assertEqual(len(select.call_args.args[0]), 4)
+        self.assertEqual([x.origin for x in save.call_args.args[1]], ['local-copy']*2)
+        self.assertEqual(r['decodes'], 10)
 
     def test_T20_focus(self):
         a, b, c = point('a', 1, 3), point('b', 3, 1), point('c', 4, 4)
@@ -386,6 +485,7 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(list(changes), ['M'])
         self.assertEqual((changes['M']['replaced'], changes['M']['duplicates']), (1, 1))
         self.assertEqual((len(h.pop[0]), h.pop[0][-1]), (4, x))
+        self.assertEqual(changes['M']['population_unique'], 4)
         shared = [point(str(i), i, 50-i) for i in range(10, 15)]
         for i in range(2):
             result, stats = m.reconstruct(h.pop[0], shared, i, self.r)

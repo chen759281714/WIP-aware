@@ -1,4 +1,4 @@
-"""WIP-aware HFSP 异构双种群模因算法 V1.0。运行入口 run_memetic。
+"""WIP-aware HFSP 异构双种群模因算法 V1.1。运行入口 run_memetic。
 
 基因是不可变的 (OS, MS) 元组。MS 始终按 Encoder.ms_index_order 展开。
 所有个体共用当前实例，评价记录只读使用，排序元数据仅属于当前槽位。
@@ -22,7 +22,7 @@ from src.solution.decoder import StageBufferWIPScheduler, DecodeProvenance
 from src.solution.encoder import Encoder
 from src.algorithms.comparison_common import dominates, fronts
 
-VERSION = "WIP_DUAL_POPULATION_MEMETIC_V1.0"
+VERSION = "WIP_DUAL_POPULATION_MEMETIC_V1.1"
 Gene = tuple[tuple[tuple[str, int], ...], tuple[str, ...]]
 NAMES = (("G1-OS", "G1-MS"), ("N3", "N4-S2"))
 
@@ -684,6 +684,17 @@ def acceptance(current, neighbor, side):
     return "rejected"
 
 
+def unique_competitors(pop):
+    """仅用于环境选择。按 P、Q、L 的输入顺序保留首次出现的完整编码。"""
+    first = {}
+    for x in pop:
+        previous = first.setdefault(x.key, x)
+        if previous.objectives != x.objectives:
+            raise ValueError(f"同一编码目标不一致 {previous.origin} {previous.objectives} "
+                             f"与 {x.origin} {x.objectives}")
+    return list(first.values())
+
+
 def environmental(pop, capacity, rng):
     survivors = []
     for layer in fronts(pop):
@@ -741,6 +752,9 @@ def archive_info(shared):
 
 def counters(side):
     return dict(children=0, pairs=0, crossovers=0, mutations=dict(OS=0, MS=0, none=0),
+                candidates=0, checked=0, unchecked_slots=0, unchecked_fe=0,
+                rejected_parent=0, rejected_child=0, direct_copies=0,
+                accepted_crossed=0, accepted_mutated=0,
                 local_sources=dict(parent=0, child=0, both=0), local_objects=0,
                 duplicate_slots=0, selected=0, exhausted=0, interrupted=0, local_fe=0,
                 neighborhoods={n: dict(candidates=0, evaluations=0, updates=0,
@@ -760,31 +774,82 @@ class Memetic:
         self.ranks = [{}, {}]
         self.shared, self.stale, self.log = [], [0, 0], []
 
+        self.initialization = {}
+
+    def check_population(self, i):
+        distinct = len({x.key for x in self.pop[i]})
+        if len(self.pop[i]) != self.cfg.N or distinct != self.cfg.N:
+            raise RuntimeError(f"{self.instance} {'MS'[i]} 种群规模或编码唯一性异常 "
+                               f"size={len(self.pop[i])}, unique={distinct}, N={self.cfg.N}")
+        return distinct
+
     def initialize(self):
-        for i in (0, 1):
-            self.pop[i] = [self.ev.evaluate(self.ev.random_key(), f"init:{'MS'[i]}:{j}")
-                           for j in range(self.cfg.N)]
-            self.ranks[i] = ranking(self.pop[i], self.rng)
+        for i, side in enumerate("MS"):
+            seen = set()
+            pop = self.pop[i] = []
+            for attempt in range(1, 100*self.cfg.N + 1):
+                key = self.ev.random_key()
+                if key in seen:
+                    continue
+                pop.append(self.ev.evaluate(key, f"init:{side}:{len(pop)}"))
+                seen.add(key)
+                if len(pop) == self.cfg.N:
+                    break
+            else:
+                raise RuntimeError(f"{self.instance} {side} 初始化达到 {attempt} 次尝试上限，"
+                                   f"仅获得 {len(pop)}/{self.cfg.N} 个不同编码")
+            self.initialization[side] = dict(attempts=attempt, rejected=attempt-len(pop),
+                                             evaluated=len(pop))
+            self.ranks[i] = ranking(pop, self.rng)
         self.shared = archive([], self.pop[0]+self.pop[1], self.cfg.N)
 
     def offspring(self, i, stats, generation):
+        # 两个索引仅在本侧本代有效。重复候选不进入评价器，也不改变遗传概率。
+        parents = {x.key for x in self.pop[i]}
+        accepted = set()
         children = []
-        for _ in range(self.cfg.N//2):
-            if self.ev.fe == self.ev.limit:
-                break
+        n = self.cfg.N
+        while len(children) < n and self.ev.fe < self.ev.limit and stats["pairs"] < 10*n:
             pair = [tournament(self.pop[i], self.ranks[i], self.rng, pref).key for pref in (i, None)]
             stats["pairs"] += 1
-            if self.rng.random() < self.cfg.p_c:
+            crossed = self.rng.random() < self.cfg.p_c
+            if crossed:
                 pair = crossover(*pair, self.jobs, self.rng)
                 stats["crossovers"] += 1
+            stats["candidates"] += 2
             for key in pair:
-                if self.ev.fe == self.ev.limit:
+                # 未使用的第二个槽位不抽取变异随机数。两种边界同时到达时优先记满额。
+                if len(children) == n or self.ev.fe == self.ev.limit:
+                    stats["unchecked_slots" if len(children) == n else "unchecked_fe"] += 1
                     break
-                if self.rng.random() < self.cfg.p_m:
+                stats["checked"] += 1
+                mutated = self.rng.random() < self.cfg.p_m
+                if mutated:
                     key, kind = mutate(key, self.ev, self.rng)
                     stats["mutations"][kind] += 1
+                elif not crossed:
+                    stats["direct_copies"] += 1
+                if key in parents:
+                    stats["rejected_parent"] += 1
+                    continue
+                if key in accepted:
+                    stats["rejected_child"] += 1
+                    continue
                 children.append(self.ev.evaluate(key, f"{generation}:{'MS'[i]}:Q:{len(children)}"))
-                stats["children"] += 1
+                accepted.add(key)
+                stats["accepted_crossed"] += crossed
+                stats["accepted_mutated"] += mutated
+
+        count = len(children)
+        stats["children"] = count
+        stats["offspring_stop"] = ("full" if count == n else
+                                   "fe_limit" if self.ev.fe == self.ev.limit else "pair_limit")
+        stats["pair_limit_hits"] = int(stats["offspring_stop"] == "pair_limit")
+        # 无分母时比例无定义，原始计数保留以便跨代加权汇总。
+        stats["crossover_rate"] = stats["crossovers"]/stats["pairs"] if stats["pairs"] else None
+        stats["mutation_rate"] = sum(stats["mutations"].values())/stats["checked"] if stats["checked"] else None
+        stats["accepted_crossover_rate"] = stats["accepted_crossed"]/count if count else None
+        stats["accepted_mutation_rate"] = stats["accepted_mutated"]/count if count else None
         return children
 
     def local(self, center, i, stats, generation):
@@ -836,7 +901,8 @@ class Memetic:
         stats["duplicate_slots"] = len(pop)+len(children)-len(pk | ck)
         stats["selected"] = len(focus)
         generated = list(children)
-        complete = len(children) == self.cfg.N
+        # 配对上限只结束繁殖，本侧仍执行精修与环境选择。
+        complete = stats["offspring_stop"] != "fe_limit"
         for x in focus:
             if self.ev.fe == self.ev.limit:
                 complete = False
@@ -849,9 +915,14 @@ class Memetic:
             if not finished:
                 complete = False
                 break
-        self.pop[i] = environmental(pop + generated, self.cfg.N, self.rng)
+        # 去重仅影响环境选择，generated 原样交给共享档案及贡献统计。
+        merged = pop + generated
+        competitors = unique_competitors(merged)
+        self.pop[i] = environmental(competitors, self.cfg.N, self.rng)
         self.ranks[i] = ranking(self.pop[i], self.rng)
-        stats.update(complete=complete, fe=self.ev.fe-start, environmental_input=len(pop)+len(generated))
+        stats.update(complete=complete, fe=self.ev.fe-start, environmental_input=len(merged),
+                     environmental_unique=len(competitors), environmental_removed=len(merged)-len(competitors),
+                     population_unique=self.check_population(i))
         return generated, stats
 
     def cooperate(self, contributions):
@@ -860,6 +931,7 @@ class Memetic:
             self.stale[i] = 0 if q else self.stale[i]+1
             if self.stale[i] >= self.cfg.T_stag:
                 self.pop[i], changes["MS"[i]] = reconstruct(self.pop[i], self.shared, i, self.rng)
+                changes["MS"[i]]["population_unique"] = self.check_population(i)
                 self.ranks[i] = ranking(self.pop[i], self.rng)
                 self.stale[i] = 0
         return changes
@@ -880,6 +952,9 @@ class Memetic:
                 if self.ev.fe == self.ev.limit:
                     break
                 generated[i], row["MS"[i]] = self.search(i, generation)
+            if self.ev.fe == row["start"]:
+                raise RuntimeError(f"{self.instance} seed={self.seed} 第 {generation} 代零 FE 进展，"
+                                   f"双方繁殖和局部搜索均无评价，FE={self.ev.fe}/{self.ev.limit}")
             self.shared = archive(old, generated[0]+generated[1], self.cfg.N)
             q = contribution(old, self.shared, generated)
             complete = all(row.get(s, {}).get("complete", False) for s in "MS")
@@ -896,7 +971,7 @@ class Memetic:
                     sources={f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in paths},
                     seed=self.seed, config=asdict(self.cfg), FE_max=self.ev.limit, fe=self.ev.fe,
                     decodes=self.ev.decodes, cache_hits=0, failures=self.ev.failures,
-                    initial_fe=2*self.cfg.N, initial=initial, generations=self.log,
+                    initial_fe=2*self.cfg.N, initialization=self.initialization, initial=initial, generations=self.log,
                     complete_generations=sum(r["complete"] for r in self.log),
                     reconstruction_counts={s: sum(s in r["reconstruction"] for r in self.log) for s in "MS"},
                     final_population_points={s: [x.objectives for x in pop]

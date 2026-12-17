@@ -27,16 +27,16 @@ from src.algorithms import wip_dual_population_memetic as mem
 from src.solution.encoder import Encoder
 
 # ==================== 用户配置区 ====================
-MODE = "run"                      # run 运行及续跑，plot 只分析和绘图
-ROUND_NAME = "round2"            # 更改实验设计时请使用新轮次
+MODE = "plot"                      # run 运行及续跑，plot 只分析和绘图
+ROUND_NAME = "round3"            # 更改实验设计时请使用新轮次
 MAX_WORKERS = 50                  # 可随时调整，不影响任务身份
 FE_MAX = 40000
 RECORD_INTERVAL = 2000
 SEEDS = [0, 1, 2, 3, 4]
 PARAMETER_LEVELS = {
     "N": [50, 100, 150],
-    "p_c": [0.50, 0.70, 0.90],
-    "p_m": [0.45, 0.65, 0.85],
+    "p_c": [0.30, 0.60, 0.90],
+    "p_m": [0.15, 0.50, 0.85],
     "rho_LS": [0.05, 0.10, 0.20],
     "B_LS": [2, 4, 6],
     "T_stag": [1, 3, 5],
