@@ -13,7 +13,9 @@ from experiments import run_formal_comparison as f
 class PreflightTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.config=f.setup()
+        # 外部算法仍可独立选择，默认批次由新版消融实验使用。
+        with patch.object(f, "SELECTED_ALGORITHMS", list(f.EXTERNAL_REGISTRY)):
+            cls.config=f.setup()
         cls.sample='WIPHFSP_S1_P1_B1'
         cls.data=f.validate_instance(Path(cls.config['instance_dir'])/(cls.sample+'.json'))
 
@@ -36,7 +38,7 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(f.EXTERNAL_PARAMETERS,expected)
         for a in expected:
             t=dict(algorithm=a,instance=self.sample,seed=10);i=f.source_identity(t,self.config)
-            module,cls,_,_=f.REGISTRY[a]
+            module,cls,_,_=f.EXTERNAL_REGISTRY[a]
             typ=getattr(importlib.import_module('src.algorithms.'+module),cls)
             with patch.object(typ,'run',side_effect=AssertionError('禁止搜索')):
                 engine=typ(self.data['operations'],self.data['buffers'],**i['parameters'])
@@ -46,9 +48,9 @@ class PreflightTests(unittest.TestCase):
             if a=='mpmoga':self.assertEqual(engine.population_size,210)
 
     def test_batch_identity_invariance_and_dependencies(self):
-        for a in (*f.HISTORICAL_IDENTITIES, *f.REGISTRY):
+        for a in (*f.HISTORICAL_IDENTITIES, *f.EXTERNAL_REGISTRY):
             t=dict(algorithm=a,instance=self.sample,seed=10);i=f.source_identity(t,self.config)
-            c=copy.deepcopy(self.config);c.update(run_algorithms=['nsga2'],analysis_algorithms=list(f.REGISTRY))
+            c=copy.deepcopy(self.config);c.update(run_algorithms=['nsga2'],analysis_algorithms=list(f.EXTERNAL_REGISTRY))
             self.assertEqual(i,f.source_identity(t,c))
             if a in f.LEGACY_ALGORITHMS:
                 self.assertFalse(any('comparison_' in s for s in i['sources']))

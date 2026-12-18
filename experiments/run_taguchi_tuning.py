@@ -27,7 +27,7 @@ from src.algorithms import wip_dual_population_memetic as mem
 from src.solution.encoder import Encoder
 
 # ==================== 用户配置区 ====================
-MODE = "run"                      # run 运行及续跑，plot 只分析和绘图
+MODE = "plot"                      # run 运行及续跑，plot 只分析和绘图
 ROUND_NAME = "round3"            # 更改实验设计时请使用新轮次
 MAX_WORKERS = 50                  # 可随时调整，不影响任务身份
 FE_MAX = 40000

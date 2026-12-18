@@ -33,12 +33,13 @@ def fingerprint(obj):
 
 @dataclass(frozen=True)
 class Config:
-    N: int
-    p_c: float
-    p_m: float
-    rho_LS: float
-    B_LS: int
-    T_stag: int
+    """默认值取第三轮事后选取的 9 个实例（P2–P4）的 HV 主效应推荐水平。"""
+    N: int = 100
+    p_c: float = 0.60
+    p_m: float = 0.50
+    rho_LS: float = 0.10
+    B_LS: int = 2
+    T_stag: int = 3
 
     def __post_init__(self):
         for name in ("N", "B_LS", "T_stag"):
@@ -750,7 +751,9 @@ def archive_info(shared):
                 extremes=[min(x.objectives[i] for x in shared) for i in (0, 1)])
 
 
-def counters(side):
+def counters(side, names=None):
+    if names is None:
+        names = NAMES[side]
     return dict(children=0, pairs=0, crossovers=0, mutations=dict(OS=0, MS=0, none=0),
                 candidates=0, checked=0, unchecked_slots=0, unchecked_fe=0,
                 rejected_parent=0, rejected_child=0, direct_copies=0,
@@ -758,59 +761,68 @@ def counters(side):
                 local_sources=dict(parent=0, child=0, both=0), local_objects=0,
                 duplicate_slots=0, selected=0, exhausted=0, interrupted=0, local_fe=0,
                 neighborhoods={n: dict(candidates=0, evaluations=0, updates=0,
-                                       dominance=0, trade=0, rejected=0) for n in NAMES[side]})
+                                       dominance=0, trade=0, rejected=0) for n in names})
 
 
 class Memetic:
     """单实例、单种子状态。两个种群的槽位元数据完全独立。"""
-    def __init__(self, operations, buffers, config: Config, *, FE_max, seed, instance="anonymous"):
+    version = VERSION
+    extra_sources = ()
+    labels = "MS"
+    first_preferences = (0, 1)
+    local_names = NAMES
+
+    def __init__(self, operations, buffers, config: Config = Config(), *, FE_max, seed, instance="anonymous"):
         if type(FE_max) is not int or FE_max < 2*config.N or type(seed) is not int:
             raise ValueError("FE_max 须为不小于 2N 的整数，seed 须为整数")
         self.cfg, self.seed, self.instance = config, seed, instance
         self.rng = random.Random(seed)
         self.ev = Evaluator(operations, buffers, self.rng, FE_max)
         self.jobs = list(operations)
-        self.pop = [[], []]
-        self.ranks = [{}, {}]
-        self.shared, self.stale, self.log = [], [0, 0], []
+        # 总种群规模固定为 2N，档案容量始终取原配置 N。
+        self.population_size = 2*config.N // len(self.labels)
+        self.pop = [[] for _ in self.labels]
+        self.ranks = [{} for _ in self.labels]
+        self.shared, self.stale, self.log = [], [0]*len(self.labels), []
 
         self.initialization = {}
 
     def check_population(self, i):
         distinct = len({x.key for x in self.pop[i]})
-        if len(self.pop[i]) != self.cfg.N or distinct != self.cfg.N:
-            raise RuntimeError(f"{self.instance} {'MS'[i]} 种群规模或编码唯一性异常 "
-                               f"size={len(self.pop[i])}, unique={distinct}, N={self.cfg.N}")
+        if len(self.pop[i]) != self.population_size or distinct != self.population_size:
+            raise RuntimeError(f"{self.instance} {self.labels[i]} 种群规模或编码唯一性异常 "
+                               f"size={len(self.pop[i])}, unique={distinct}, N={self.population_size}")
         return distinct
 
     def initialize(self):
-        for i, side in enumerate("MS"):
+        for i, side in enumerate(self.labels):
             seen = set()
             pop = self.pop[i] = []
-            for attempt in range(1, 100*self.cfg.N + 1):
+            for attempt in range(1, 100*self.population_size + 1):
                 key = self.ev.random_key()
                 if key in seen:
                     continue
                 pop.append(self.ev.evaluate(key, f"init:{side}:{len(pop)}"))
                 seen.add(key)
-                if len(pop) == self.cfg.N:
+                if len(pop) == self.population_size:
                     break
             else:
                 raise RuntimeError(f"{self.instance} {side} 初始化达到 {attempt} 次尝试上限，"
-                                   f"仅获得 {len(pop)}/{self.cfg.N} 个不同编码")
+                                   f"仅获得 {len(pop)}/{self.population_size} 个不同编码")
             self.initialization[side] = dict(attempts=attempt, rejected=attempt-len(pop),
                                              evaluated=len(pop))
             self.ranks[i] = ranking(pop, self.rng)
-        self.shared = archive([], self.pop[0]+self.pop[1], self.cfg.N)
+        self.shared = archive([], [x for pop in self.pop for x in pop], self.cfg.N)
 
     def offspring(self, i, stats, generation):
         # 两个索引仅在本侧本代有效。重复候选不进入评价器，也不改变遗传概率。
         parents = {x.key for x in self.pop[i]}
         accepted = set()
         children = []
-        n = self.cfg.N
+        n = self.population_size
         while len(children) < n and self.ev.fe < self.ev.limit and stats["pairs"] < 10*n:
-            pair = [tournament(self.pop[i], self.ranks[i], self.rng, pref).key for pref in (i, None)]
+            pair = [tournament(self.pop[i], self.ranks[i], self.rng, pref).key
+                    for pref in (self.first_preferences[i], None)]
             stats["pairs"] += 1
             crossed = self.rng.random() < self.cfg.p_c
             if crossed:
@@ -835,7 +847,7 @@ class Memetic:
                 if key in accepted:
                     stats["rejected_child"] += 1
                     continue
-                children.append(self.ev.evaluate(key, f"{generation}:{'MS'[i]}:Q:{len(children)}"))
+                children.append(self.ev.evaluate(key, f"{generation}:{self.labels[i]}:Q:{len(children)}"))
                 accepted.add(key)
                 stats["accepted_crossed"] += crossed
                 stats["accepted_mutated"] += mutated
@@ -852,7 +864,11 @@ class Memetic:
         stats["accepted_mutation_rate"] = stats["accepted_mutated"]/count if count else None
         return children
 
+    def local_queues(self, center, direction):
+        return queues(self.ev.resources(center), direction, self.rng)
+
     def local(self, center, i, stats, generation):
+        """i 表示本次精修的目标方向，0 为 Makespan，1 为 Shortage。"""
         direction = self.rng.randrange(2)
         tried, neighbors, pending = {center.key}, [], None
         while len(neighbors) < self.cfg.B_LS:
@@ -860,8 +876,8 @@ class Memetic:
                 stats["interrupted"] += 1
                 return neighbors, False
             if pending is None:
-                pending = queues(self.ev.resources(center), i, self.rng)
-                for name, queue in zip(NAMES[i], pending):
+                pending = self.local_queues(center, i)
+                for name, queue in zip(self.local_names[i], pending):
                     stats["neighborhoods"][name]["candidates"] += len(queue)
             key = None
             for mode in (direction, 1-direction):
@@ -876,7 +892,7 @@ class Memetic:
             if key is None:
                 stats["exhausted"] += 1
                 break
-            name = NAMES[i][mode]
+            name = self.local_names[i][mode]
             hist = stats["neighborhoods"][name]
             tried.add(key)
             x = self.ev.evaluate(key, f"{generation}:{'MS'[i]}:{name}:{stats['local_fe']}")
@@ -891,26 +907,33 @@ class Memetic:
             direction = 1-mode
         return neighbors, True
 
+    def search_counters(self, i):
+        return counters(i, self.local_names[i])
+
+    def local_plan(self, i, children, stats):
+        focus = promising(self.pop[i], children, self.cfg.local_count, self.rng)
+        return [(x, i) for x in focus]
+
     def search(self, i, generation):
         start = self.ev.fe
-        stats = counters(i)
+        stats = self.search_counters(i)
         pop = self.pop[i]
         children = self.offspring(i, stats, generation)
-        focus = promising(pop, children, self.cfg.local_count, self.rng)
+        focus = self.local_plan(i, children, stats)
         pk, ck = {x.key for x in pop}, {x.key for x in children}
         stats["duplicate_slots"] = len(pop)+len(children)-len(pk | ck)
         stats["selected"] = len(focus)
         generated = list(children)
         # 配对上限只结束繁殖，本侧仍执行精修与环境选择。
         complete = stats["offspring_stop"] != "fe_limit"
-        for x in focus:
+        for x, direction in focus:
             if self.ev.fe == self.ev.limit:
                 complete = False
                 break
             source = "both" if x.key in pk & ck else ("parent" if x.key in pk else "child")
             stats["local_sources"][source] += 1
             stats["local_objects"] += 1
-            neighbors, finished = self.local(x, i, stats, generation)
+            neighbors, finished = self.local(x, direction, stats, generation)
             generated.extend(neighbors)
             if not finished:
                 complete = False
@@ -918,7 +941,7 @@ class Memetic:
         # 去重仅影响环境选择，generated 原样交给共享档案及贡献统计。
         merged = pop + generated
         competitors = unique_competitors(merged)
-        self.pop[i] = environmental(competitors, self.cfg.N, self.rng)
+        self.pop[i] = environmental(competitors, self.population_size, self.rng)
         self.ranks[i] = ranking(self.pop[i], self.rng)
         stats.update(complete=complete, fe=self.ev.fe-start, environmental_input=len(merged),
                      environmental_unique=len(competitors), environmental_removed=len(merged)-len(competitors),
@@ -944,20 +967,22 @@ class Memetic:
         initial = archive_info(self.shared)
         while self.ev.fe < self.ev.limit:
             generation = len(self.log)+1
-            order = (0, 1) if generation % 2 else (1, 0)
-            old, generated = self.shared, [[], []]
-            row = dict(generation=generation, order="MS" if generation % 2 else "SM",
+            order = range(len(self.labels))
+            if generation % 2 == 0:
+                order = order[::-1]
+            old, generated = self.shared, [[] for _ in self.labels]
+            row = dict(generation=generation, order="".join(self.labels[i] for i in order),
                        start=self.ev.fe, before=archive_info(old), stale_before=self.stale[:])
             for i in order:
                 if self.ev.fe == self.ev.limit:
                     break
-                generated[i], row["MS"[i]] = self.search(i, generation)
+                generated[i], row[self.labels[i]] = self.search(i, generation)
             if self.ev.fe == row["start"]:
                 raise RuntimeError(f"{self.instance} seed={self.seed} 第 {generation} 代零 FE 进展，"
-                                   f"双方繁殖和局部搜索均无评价，FE={self.ev.fe}/{self.ev.limit}")
-            self.shared = archive(old, generated[0]+generated[1], self.cfg.N)
+                                   f"繁殖和局部搜索均无评价，FE={self.ev.fe}/{self.ev.limit}")
+            self.shared = archive(old, [x for group in generated for x in group], self.cfg.N)
             q = contribution(old, self.shared, generated)
-            complete = all(row.get(s, {}).get("complete", False) for s in "MS")
+            complete = all(row.get(s, {}).get("complete", False) for s in self.labels)
             # 末代仍联合更新并报告贡献，但 FE 耗尽时不再推进停滞或重构。
             if self.ev.fe < self.ev.limit and not complete:
                 raise RuntimeError("未达到 FE 上限时出现不完整代")
@@ -967,18 +992,19 @@ class Memetic:
                        contributions=q, stale_after=self.stale[:], reconstruction=changes)
             self.log.append(row)
         paths = [Path(f) for f in (__file__, encoder.__file__, decoder.__file__, comparison_common.__file__)]
-        return dict(version=VERSION, policy="P1", instance=self.instance, instance_hash=self.ev.instance,
+        paths.extend(Path(f) for f in self.extra_sources)
+        return dict(version=self.version, policy="P1", instance=self.instance, instance_hash=self.ev.instance,
                     sources={f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in paths},
                     seed=self.seed, config=asdict(self.cfg), FE_max=self.ev.limit, fe=self.ev.fe,
                     decodes=self.ev.decodes, cache_hits=0, failures=self.ev.failures,
                     initial_fe=2*self.cfg.N, initialization=self.initialization, initial=initial, generations=self.log,
                     complete_generations=sum(r["complete"] for r in self.log),
-                    reconstruction_counts={s: sum(s in r["reconstruction"] for r in self.log) for s in "MS"},
+                    reconstruction_counts={s: sum(s in r["reconstruction"] for r in self.log) for s in self.labels},
                     final_population_points={s: [x.objectives for x in pop]
-                                             for s, pop in zip("MS", self.pop)},
+                                             for s, pop in zip(self.labels, self.pop)},
                     final_archive=[x.export() for x in self.shared], runtime=perf_counter()-start)
 
 
-def run_memetic(operations, buffers, config: Config, *, FE_max, seed, instance="anonymous"):
+def run_memetic(operations, buffers, config: Config = Config(), *, FE_max, seed, instance="anonymous"):
     """返回带完整原生档案及代末轨迹的可 JSON 序列化结果。"""
     return Memetic(operations, buffers, config, FE_max=FE_max, seed=seed, instance=instance).run()

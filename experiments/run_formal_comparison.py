@@ -27,9 +27,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 # ==================== 用户配置区 ====================
-MODE = "run"  # 可选模式：run（运行）、analyze（分析）、all（先运行再分析）
-SELECTED_ALGORITHMS = ["nsga2", "moead", "spea2", "mpmoga"]
-ANALYSIS_ALGORITHMS = None  # 默认沿用运行集合，当前为四个外部算法
+MODE = "run"  # check 只预检，run 运行，analyze 离线分析，all 先运行再分析
+# 新版 V1.1 消融。旧版 HLNS 的 full、wo_mgs、wo_ac 等名称只用于历史记录。
+SELECTED_ALGORITHMS = ["memetic_full", "memetic_wo_mgs", "memetic_wo_sgs",
+                       "memetic_wo_ac", "memetic_wo_dp"]
+ANALYSIS_ALGORITHMS = None  # 默认沿用运行集合
+MEMETIC_PARAMETERS = dict(N=100, p_c=0.60, p_m=0.50, rho_LS=0.10, B_LS=2, T_stag=3)
 INSTANCE_DIR = "data/final_benchmark/instances"
 SELECTED_INSTANCES = None  # 可指定不含扩展名的实例名称，或以 .json 结尾的文件名；None 表示全部实例
 EXPECTED_INSTANCE_COUNT = 96
@@ -80,12 +83,26 @@ HISTORICAL_HASHES = {
     "src/algorithms/wip_graph_dual_population_wo_hlns.py": "eea41234ad6cb0782acf58f01a21ee652ce973bddb93ae24b97670db8e9d1497",
     "src/algorithms/wip_graph_dual_population_wo_mgs.py": "c845ea0e0947790eae1e5c5de74b890a2bbd858f279206e05790d3208179be10"
 }
-REGISTRY = {
+EXTERNAL_REGISTRY = {
     "nsga2": ("nsga2","NSGAII","NSGA_II",()),
     "moead": ("moead","MOEAD","MOEAD",()),
     "spea2": ("spea2","SPEA2","SPEA2",()),
     "mpmoga": ("mpmoga","MPMOGA","MPMOGA",()),
 }
+
+MEMETIC_MODULE = "wip_dual_population_memetic"
+MEMETIC_VERSION = "WIP_DUAL_POPULATION_MEMETIC_V1.1"
+# 模块、算法类、返回结果版本、除 Full 及自身以外的算法源码依赖。
+MEMETIC_REGISTRY = {
+    "memetic_full": (MEMETIC_MODULE, "Memetic", MEMETIC_VERSION, ()),
+    "memetic_wo_mgs": (MEMETIC_MODULE+"_wo_mgs", "WithoutMGS", MEMETIC_VERSION+"_WO_MGS", ("_memetic_random",)),
+    "memetic_wo_sgs": (MEMETIC_MODULE+"_wo_sgs", "WithoutSGS", MEMETIC_VERSION+"_WO_SGS", ("_memetic_random",)),
+    "memetic_wo_ac": (MEMETIC_MODULE+"_wo_ac", "WithoutAC", MEMETIC_VERSION+"_WO_AC", ()),
+    "memetic_wo_dp": (MEMETIC_MODULE+"_wo_dp", "WithoutDP", MEMETIC_VERSION+"_WO_DP", (MEMETIC_MODULE+"_wo_ac",)),
+}
+REGISTRY = {**MEMETIC_REGISTRY, **EXTERNAL_REGISTRY}
+DISPLAY_NAMES = {"memetic_full": "Full", "memetic_wo_mgs": "WO-MGS", "memetic_wo_sgs": "WO-SGS",
+                 "memetic_wo_ac": "WO-AC", "memetic_wo_dp": "WO-DP"}
 
 
 # 启动时只读保存源码哈希，防止长期运行的工作进程将磁盘上的新哈希
@@ -235,6 +252,39 @@ def checkpoints(fe, interval):
     return sorted(set(range(interval, fe+1, interval)) | {fe})
 
 
+def memetic_parameters(checks):
+    """离线预检与 V1.1 Config 保持相同的取值约束，不导入优化器。"""
+    p = dict(MEMETIC_PARAMETERS)
+    if set(p) != {"N", "p_c", "p_m", "rho_LS", "B_LS", "T_stag"}:
+        raise ValueError("V1.1 参数缺失或未知")
+    if any(type(p[k]) is not int or p[k] < 1 for k in ("N", "B_LS", "T_stag")) or p["N"] % 2:
+        raise ValueError("N 须为正偶数，B_LS 和 T_stag 须为正整数")
+    if any(type(p[k]) not in (int, float) or not 0 <= p[k] <= 1 for k in ("p_c", "p_m", "rho_LS")):
+        raise ValueError("V1.1 概率或精修比例越界")
+    if FE_MAX < 2*p["N"] or (checks and checks[0] < 2*p["N"]):
+        raise ValueError("FE 预算或首个快照早于 2N 初始化结束")
+    return p
+
+
+def historical_parameters(algorithms, checks):
+    params = dict(N=10, p_mut=0.35, rho=0.95, T_coop=3)
+    params.update(PROPOSED_PARAMS or {})
+    if params.get("N_A") is None:
+        params["N_A"] = 2*params["N"]
+    if set(params) != {"N", "N_A", "p_mut", "rho", "T_coop"}:
+        raise ValueError("Unexpected proposed parameters")
+    if any(type(params[k]) is not int for k in ("N", "N_A", "T_coop")):
+        raise ValueError("Integer population required")
+    if params["N"] < 1 or params["N_A"] < 2 or params["T_coop"] < 1:
+        raise ValueError("Invalid population/cooperation parameters")
+    if not 0 <= params["p_mut"] <= 1 or not 0 < params["rho"] <= 1:
+        raise ValueError("Invalid probability")
+    n = 2*params["N"]
+    if algorithms & LEGACY_ALGORITHMS and (FE_MAX < n or any(k < n or (k != FE_MAX and k % n) for k in checks)):
+        raise ValueError("Checkpoint must coincide with a real archive update (multiple of 2*N, or final FE)")
+    return params
+
+
 def setup():
     run_algs = list(SELECTED_ALGORITHMS)
     analysis_algs = list(ANALYSIS_ALGORITHMS if ANALYSIS_ALGORITHMS is not None else run_algs)
@@ -267,31 +317,42 @@ def setup():
     else:
         names = sorted(n.removesuffix(".json") for n in SELECTED_INSTANCES)
         unique(names, "instances")
+    algorithms = set(run_algs + analysis_algs)
+    memetic = algorithms & MEMETIC_REGISTRY.keys()
+    if memetic and algorithms & LEGACY_ALGORITHMS:
+        raise ValueError("禁止混合新版 P1 与旧版 HLNS 结果")
+    if any(type(x) is not int or x < 1 for x in (FE_MAX, CONVERGENCE_INTERVAL_FE)):
+        raise ValueError("FE 和快照间隔须为正整数")
+    checks = checkpoints(FE_MAX, CONVERGENCE_INTERVAL_FE) if SAVE_CONVERGENCE else []
+    params = memetic_parameters(checks) if memetic else historical_parameters(algorithms, checks)
+    inputs = {}
     for n in names:
         dimensions(n)
-        validate_instance(directory/f"{n}.json")
-    params = dict(N=10, p_mut=0.35, rho=0.95, T_coop=3)
-    params.update(PROPOSED_PARAMS or {})
-    if params.get("N_A") is None:
-        params["N_A"] = 2*params["N"]
-    if set(params) != {"N", "N_A", "p_mut", "rho", "T_coop"}:
-        raise ValueError("Unexpected proposed parameters")
-    if any(type(v) is not int for v in (params["N"],params["N_A"],params["T_coop"],FE_MAX,CONVERGENCE_INTERVAL_FE)):
-        raise ValueError("Integer population/FE/interval required")
-    if params["N"] < 1 or params["N_A"] < 2 or params["T_coop"] < 1 or (set(run_algs+analysis_algs) & LEGACY_ALGORITHMS and FE_MAX < 2*params["N"]):
-        raise ValueError("Invalid population/FE/cooperation parameters")
-    if not 0 <= params["p_mut"] <= 1 or not 0 < params["rho"] <= 1 or CONVERGENCE_INTERVAL_FE < 1:
-        raise ValueError("Invalid probability or interval")
-    checks = checkpoints(FE_MAX, CONVERGENCE_INTERVAL_FE) if SAVE_CONVERGENCE else []
-    if set(run_algs+analysis_algs) & LEGACY_ALGORITHMS and any(k < 2*params["N"] or (k != FE_MAX and k % (2*params["N"])) for k in checks):
-        raise ValueError("Checkpoint must coincide with a real archive update (multiple of 2*N, or final FE)")
+        path = directory/f"{n}.json"
+        data = validate_instance(path)
+        if memetic:
+            meta = data["meta"]["benchmark"]
+            if (meta["cell_id"] != n.removeprefix("WIPHFSP_") or
+                    len(data["operations"]) != meta["n_jobs"] or
+                    any(len(ops) != meta["n_stages"] for ops in data["operations"].values())):
+                raise ValueError(f"实例元数据与文件名不符 {n}")
+            for buf in data["buffers"].values():
+                low = max(1, (buf["capacity"]+2)//3)
+                if buf.get("low_wip", low) != low:
+                    raise ValueError(f"缓冲库存参考水平与 P1 评价器不一致 {n}")
+            if any(type(t) is not int for ops in data["operations"].values()
+                   for op in ops for t in op["machines"].values()):
+                raise ValueError(f"V1.1 要求整数加工时间 {n}")
+            inputs[n] = file_hash(path)
     validate_external_parameters(run_algs+analysis_algs, FE_MAX)
     return {"external_parameters": EXTERNAL_PARAMETERS, "external_snapshot_interval_fe": CONVERGENCE_INTERVAL_FE, "instance_dir": str(directory), "output": str(output), "instances": names,
             "subset": SELECTED_INSTANCES is not None, "seeds": list(SEEDS), "parameters": params,
             "fe_max": FE_MAX, "checkpoints": checks, "run_algorithms": run_algs,
             "analysis_algorithms": analysis_algs, "hash_seed": HASH_SEED,
             "execution": {"multiprocessing": USE_MULTIPROCESSING, "max_workers": MAX_WORKERS},
-            "registry": {a: REGISTRY[a] for a in set(run_algs+analysis_algs) if a in REGISTRY}}
+            "registry": {a: REGISTRY[a] for a in sorted(algorithms) if a in REGISTRY},
+            "memetic_sources": {a: memetic_sources(a) for a in sorted(memetic)},
+            "memetic_inputs": inputs}
 
 
 def tasks(config, algorithms):
@@ -300,6 +361,8 @@ def tasks(config, algorithms):
 
 
 def source_identity(task, config):
+    if task["algorithm"] in MEMETIC_REGISTRY:
+        return memetic_identity(task, config)
     if task["algorithm"] not in LEGACY_ALGORITHMS:
         return external_identity(task, config)
     module, cls, variant, mechanisms = HISTORICAL_IDENTITIES[task["algorithm"]]
@@ -320,7 +383,9 @@ def raw_path(task, config):
     return Path(config["output"])/"raw"/task["instance"]/task["algorithm"]/f"seed_{task['seed']}.json"
 
 
-def validate_record(record, identity):
+def validate_record(record, identity, instance_dir=None):
+    if identity["algorithm"] in MEMETIC_REGISTRY:
+        return validate_memetic_record(record, identity, instance_dir)
     if identity["algorithm"] not in LEGACY_ALGORITHMS:
         return validate_external_record(record, identity)
     payload = {k:v for k,v in record.items() if k != "payload_sha256"}
@@ -372,11 +437,13 @@ def validate_record(record, identity):
 
 def load_record(task, config):
     record = json.loads(raw_path(task, config).read_text())
-    validate_record(record, source_identity(task, config))
+    validate_record(record, source_identity(task, config), config["instance_dir"])
     return record
 
 
 def run_task(task, config):
+    if task["algorithm"] in MEMETIC_REGISTRY:
+        return run_memetic_task(task, config)
     if task["algorithm"] not in REGISTRY:
         raise ValueError("旧算法仅支持历史结果分析")
     return run_external_task(task, config)
@@ -481,7 +548,10 @@ def analyze_mode(config):
     records, invalid = [], []
     for task in tasks(config, config["analysis_algorithms"]):
         try:
-            records.append((task, load_record(task, config)))
+            # 原始记录含逐代日志和档案编码，完整校验后只留离线指标所需字段。
+            record = load_record(task, config)
+            records.append((task, {k: record[k] for k in (
+                "fingerprint", "final_archive", "archive_size", "actual_fe", "runtime_seconds", "convergence")}))
         except Exception as exc:
             invalid.append({**task,"error": str(exc)})
     if invalid:
@@ -556,7 +626,8 @@ def plot_results(config, evaluation_id, records, rows, convergence, overall):
         plt.close(fig)
     for metric in ("hv","igd"):
         fig,ax = plt.subplots()
-        ax.bar([r["algorithm"] for r in overall],[r["mean_"+metric] for r in overall])
+        ax.bar([DISPLAY_NAMES.get(r["algorithm"], r["algorithm"]) for r in overall],
+               [r["mean_"+metric] for r in overall])
         ax.set_ylabel(metric.upper()+" (equal instance weight)")
         save(fig,folder/"comparisons"/metric)
     for name in PLOT_INSTANCES:
@@ -565,7 +636,7 @@ def plot_results(config, evaluation_id, records, rows, convergence, overall):
         fig,ax = plt.subplots()
         for alg in config["analysis_algorithms"]:
             a = nondominated([p for t,r in records if t["instance"]==name and t["algorithm"]==alg for p in r["final_archive"]])
-            ax.plot([p[0] for p in a],[p[1] for p in a],"o-",label=alg)
+            ax.plot([p[0] for p in a],[p[1] for p in a],"o-",label=DISPLAY_NAMES.get(alg, alg))
         ax.set(xlabel="Makespan",ylabel="Shortage",title=name+" (union of seeds)")
         ax.legend()
         save(fig,folder/"pareto_fronts"/name)
@@ -577,7 +648,7 @@ def plot_results(config, evaluation_id, records, rows, convergence, overall):
                     continue
                 x=[r["fe"] for r in a]; y=[r["mean_"+metric] for r in a]
                 sd=[r["sample_sd_"+metric] or 0 for r in a]
-                ax.plot(x,y,label=alg)
+                ax.plot(x,y,label=DISPLAY_NAMES.get(alg, alg))
                 ax.fill_between(x,[v-s for v,s in zip(y,sd)],[v+s for v,s in zip(y,sd)],alpha=.15)
             ax.set(xlabel="FE",ylabel=metric.upper(),title=name+" (mean ± sample SD)")
             if ax.lines:
@@ -587,12 +658,25 @@ def plot_results(config, evaluation_id, records, rows, convergence, overall):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode",choices=("run","analyze","all"),default=MODE)
+    parser.add_argument("--mode",choices=("check","run","analyze","all"),default=MODE)
     args = parser.parse_args()
-    if args.mode != "analyze" and os.environ.get("PYTHONHASHSEED") != HASH_SEED:
+    if args.mode in ("run","all") and os.environ.get("PYTHONHASHSEED") != HASH_SEED:
         env = dict(os.environ,PYTHONHASHSEED=HASH_SEED)
         return subprocess.call([sys.executable,str(Path(__file__).resolve()),*sys.argv[1:]],env=env)
     config = setup()
+    if args.mode == "check":
+        batch = tasks(config, config["run_algorithms"])
+        unique([raw_path(t, config) for t in batch], "result paths")
+        existing = 0
+        for task in batch:
+            if raw_path(task, config).exists():
+                load_record(task, config)
+                existing += 1
+            else:
+                source_identity(task, config)
+        print(f"只读预检通过，{len(batch)} 个任务，共 {len(batch)*config['fe_max']:,} FE")
+        print(f"已有有效记录 {existing} 份，缺失 {len(batch)-existing} 份")
+        print("运行集合", config["run_algorithms"], "结果目录", config["output"])
     if args.mode in ("run","all"):
         run_mode(config)
     if args.mode in ("analyze","all"):
@@ -600,9 +684,190 @@ def main():
     return 0
 
 
+# ==================== V1.1 原生档案及消融实验接口 ====================
+def memetic_sources(algorithm):
+    module, _, _, extra = MEMETIC_REGISTRY[algorithm]
+    modules = {MEMETIC_MODULE, module, "comparison_common", *extra}
+    paths = [f"src/algorithms/{name}.py" for name in sorted(modules)]
+    paths.extend(["src/solution/encoder.py", "src/solution/decoder.py"])
+    hashes = {p: file_hash(ROOT/p) for p in paths}
+    if any(STARTUP_SOURCE_HASHES.get(p) != h for p, h in hashes.items()):
+        raise ValueError("启动后 V1.1 源码发生变化")
+    return hashes
+
+
+def memetic_identity(task, config):
+    a, name = task["algorithm"], task["instance"]
+    module, cls, version, _ = MEMETIC_REGISTRY[a]
+    sources = memetic_sources(a)
+    instance_hash = file_hash(Path(config["instance_dir"])/f"{name}.json")
+    if sources != config["memetic_sources"][a] or instance_hash != config["memetic_inputs"][name]:
+        raise ValueError("V1.1 源码或实例与批次预检不一致")
+    return {"schema": "wip-formal-memetic-v1.1", **task, "variant": version, "policy": "P1",
+            "class": f"src.algorithms.{module}.{cls}",
+            "parameters": {**config["parameters"], "FE_max": config["fe_max"], "seed": task["seed"]},
+            "checkpoints": config["checkpoints"], "hash_seed": config["hash_seed"],
+            "sources": sources, "instance_sha256": instance_hash}
+
+
+def memetic_snapshots(diagnostics, checks):
+    """与田口实验保持一致。代内检查点取截至该 FE 已经更新的最新原生档案。"""
+    updates = iter(diagnostics["generations"])
+    row = next(updates, None)
+    at, archive = diagnostics["initial_fe"], diagnostics["initial"]
+    snapshots = []
+    for fe in checks:
+        while row and row["end"] <= fe:
+            at, archive = row["end"], row["after"]
+            row = next(updates, None)
+        if at > fe:
+            raise ValueError("检查点早于初始化")
+        snapshots.append(dict(fe=fe, archive_fe=at, archive_size=archive["size"], archive=archive["points"]))
+    return snapshots
+
+
+def memetic_fingerprint(value):
+    # 与 V1.1 的编码和实例指纹一致，保留工件及机器的插入顺序。
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def validate_memetic_record(record, identity, instance_dir=None):
+    """只读核对原生编码、评价轨迹与档案，分析和续跑均不调用优化器。"""
+    from src.solution.encoder import Encoder
+
+    if record.get("payload_sha256") != digest({k:v for k,v in record.items() if k != "payload_sha256"}):
+        raise ValueError("V1.1 载荷校验和错误")
+    if record["identity"] != identity or record["fingerprint"] != digest(identity):
+        raise ValueError("V1.1 任务、参数或源码身份冲突")
+    p, a, d = identity["parameters"], identity["algorithm"], record["diagnostics"]
+    n, fe = p["N"], p["FE_max"]
+    labels = "P" if a == "memetic_wo_dp" else "MS"
+    size = 2*n // len(labels)
+    if (record["actual_parameters"] != p or record["algorithm_variant"] != identity["variant"]
+            or d["version"] != identity["variant"] or d["policy"] != "P1"
+            or d["instance"] != identity["instance"] or d["seed"] != identity["seed"]
+            or d["sources"] != {Path(k).name: v for k, v in identity["sources"].items()}
+            or {**d["config"], "seed": d["seed"], "FE_max": d["FE_max"]} != p):
+        raise ValueError("V1.1 实际算法、解码策略、参数或来源错误")
+    if (type(record["actual_fe"]) is not int or record["actual_fe"] != fe or d["fe"] != fe
+            or d["failures"] or d["initial_fe"] != 2*n or d["decodes"] + d["cache_hits"] != fe
+            or any(type(d[k]) is not int or d[k] < 0 for k in ("fe", "decodes", "cache_hits", "failures"))):
+        raise ValueError("V1.1 实际 FE 或解码次数错误")
+    if record["runtime_seconds"] != d["runtime"] or not math.isfinite(d["runtime"]) or d["runtime"] < 0:
+        raise ValueError("V1.1 耗时错误")
+    datetime.fromisoformat(record["completed_utc"])
+    path = resolve(instance_dir or INSTANCE_DIR)/f"{identity['instance']}.json"
+    data = validate_instance(path)
+    if (file_hash(path) != identity["instance_sha256"] or
+            memetic_fingerprint([data["operations"], data["buffers"]]) != d["instance_hash"]):
+        raise ValueError("V1.1 实例身份错误")
+    native = record["native_state"]
+    if (set(d["initialization"]) != set(labels) or set(native["final_population_points"]) != set(labels)
+            or any(d["initialization"][s]["evaluated"] != size or
+                   len(points(native["final_population_points"][s], True)) != size for s in labels)):
+        raise ValueError("V1.1 种群结构或规模错误")
+    enc = Encoder(data["operations"])
+    members = native["final_archive"]
+    unique([x["code"] for x in members], "原生档案编码")
+    for x in members:
+        enc.validate_os([tuple(gene) for gene in x["OS"]])
+        enc.build_ms_map(x["MS"])
+        if x["code"] != memetic_fingerprint([x["OS"], x["MS"]]):
+            raise ValueError("原生档案编码指纹错误")
+    final = points(record["final_archive"], True)
+    if len(final) != record["archive_size"] or final != points([x["objectives"] for x in members], True):
+        raise ValueError("输出与原生最终档案不一致")
+
+    def check_archive(info):
+        pts = points(info["points"], True)
+        if (not len(pts) == info["size"] == info["distinct"] or len(pts) > n or
+                pts != nondominated(pts) or info["extremes"] != [pts[0][0], pts[-1][1]]):
+            raise ValueError("原生档案重复、受支配、容量或端点错误")
+
+    expected = {"M": {"G1-OS", "G1-MS"}, "S": {"N3", "N4-S2"}}
+    if a in ("memetic_wo_mgs", "memetic_wo_sgs"):
+        expected["M" if a == "memetic_wo_mgs" else "S"] = {"Random-OS", "Random-MS"}
+    if labels == "P":
+        expected = {"P": expected["M"] | expected["S"]}
+    at, previous = d["initial_fe"], d["initial"]
+    check_archive(previous)
+    for gen, row in enumerate(d["generations"], 1):
+        used = 0
+        if (row["generation"] != gen or row["start"] != at or row["before"] != previous
+                or row["order"] != (labels if gen % 2 else labels[::-1])
+                or len(row["contributions"]) != len(labels)
+                or (set(row) & set("MSP")) - set(labels)):
+            raise ValueError("代际状态或种群身份不连续")
+        for s in labels:
+            if s not in row:
+                continue
+            z = row[s]
+            if (set(z["neighborhoods"]) != expected[s] or z["population_unique"] != size
+                    or not 0 <= z["children"] <= size or not 0 <= z["local_fe"] <= z["local_objects"]*p["B_LS"]
+                    or z["fe"] != z["children"] + z["local_fe"]
+                    or z["local_fe"] != sum(h["evaluations"] for h in z["neighborhoods"].values())):
+                raise ValueError("邻域身份、种群规模或逐代 FE 错误")
+            if s == "P":
+                plan = z["direction_selected"]
+                if (sum(plan.values()) != z["selected"] or abs(plan["M"]-plan["S"]) > 1
+                        or sum(z["direction_objects"].values()) != z["local_objects"]):
+                    raise ValueError("WO-DP 精修分配错误")
+            used += z["fe"]
+        if (used <= 0 or used != row["fe"] or at + used != row["end"]
+                or row["archive_input"] != previous["size"] + used
+                or row["complete"] != all(row.get(s, {}).get("complete", False) for s in labels)
+                or (not row["complete"] and row["end"] != fe)):
+            raise ValueError("V1.1 逐代 FE 或档案输入不一致")
+        if row["reconstruction"] and (a in ("memetic_wo_ac", "memetic_wo_dp") or row["end"] == fe):
+            raise ValueError("禁止的档案重构")
+        at, previous = row["end"], row["after"]
+        check_archive(previous)
+    if (at != fe or final != points(previous["points"]) or
+            d["complete_generations"] != sum(g["complete"] for g in d["generations"]) or
+            d["reconstruction_counts"] != {s: sum(s in g["reconstruction"] for g in d["generations"]) for s in labels}):
+        raise ValueError("V1.1 末代档案、重构或代数错误")
+    if record["convergence"] != memetic_snapshots(d, identity["checkpoints"]):
+        raise ValueError("V1.1 收敛快照与实际档案更新不一致")
+
+
+def run_memetic_task(task, config):
+    try:
+        if os.environ.get("PYTHONHASHSEED") != config["hash_seed"]:
+            raise RuntimeError("需要 PYTHONHASHSEED=0")
+        path = raw_path(task, config)
+        if path.exists():
+            raise FileExistsError(f"拒绝覆盖 {path}")
+        identity = source_identity(task, config)
+        module, cls, version, _ = MEMETIC_REGISTRY[task["algorithm"]]
+        full = importlib.import_module("src.algorithms."+MEMETIC_MODULE)
+        variant = importlib.import_module("src.algorithms."+module)
+        if variant.VERSION != version or getattr(variant, cls).version != version:
+            raise ValueError("算法版本与注册身份不符")
+        data = validate_instance(Path(config["instance_dir"])/f"{task['instance']}.json")
+        result = variant.run_memetic(data["operations"], data["buffers"], full.Config(**config["parameters"]),
+                                      FE_max=config["fe_max"], seed=task["seed"], instance=task["instance"])
+        native = {k: result.pop(k) for k in ("final_archive", "final_population_points")}
+        final = [list(x["objectives"]) for x in native["final_archive"]]
+        actual = {**result["config"], "FE_max": result["FE_max"], "seed": result["seed"]}
+        record = dict(identity=identity, fingerprint=digest(identity), actual_parameters=actual,
+                      actual_fe=result["fe"], algorithm_variant=result["version"], runtime_seconds=result["runtime"],
+                      completed_utc=utc(), final_archive=final, archive_size=len(final), native_state=native,
+                      convergence=memetic_snapshots(result, config["checkpoints"]), diagnostics=result,
+                      runtime_environment=dict(python=sys.version, platform=sys.platform),
+                      runner_source_sha256=file_hash(__file__))
+        record["payload_sha256"] = digest(record)
+        validate_record(record, source_identity(task, config), config["instance_dir"])
+        if path.exists():
+            raise FileExistsError(f"拒绝覆盖 {path}")
+        atomic_json(path, record)
+        return {**task, "status": "completed"}
+    except Exception:
+        return {**task, "status": "failed", "error": traceback.format_exc()}
+
+
 def validate_external_parameters(algorithms, fe):
     """不导入优化器的配置检查；只接受已确认构造参数。"""
-    for a in set(algorithms)-LEGACY_ALGORITHMS:
+    for a in set(algorithms) & EXTERNAL_REGISTRY.keys():
         p=EXTERNAL_PARAMETERS[a]
         standard={'population_size','crossover_probability','mutation_probability'}
         allowed=(standard|{'neighborhood_size','neighborhood_mating_probability','max_replacements'} if a=='moead'
@@ -676,7 +941,7 @@ def validate_external_record(r,identity):
 
 def run_external_task(task,config):
     """外部算法仅适配运行/记录接口，不调用Full专用诊断。"""
-    if task['algorithm'] not in REGISTRY:
+    if task['algorithm'] not in EXTERNAL_REGISTRY:
         raise ValueError("历史身份不能作为外部算法执行")
     try:
         if os.environ.get('PYTHONHASHSEED')!=config['hash_seed']: raise RuntimeError('需要PYTHONHASHSEED=0')

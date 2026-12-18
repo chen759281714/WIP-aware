@@ -45,8 +45,8 @@ class MetricTests(unittest.TestCase):
 
     def test_defaults_and_analysis_import_isolation(self):
         c=f.setup()
-        self.assertEqual(len(f.tasks(c,c['run_algorithms'])),3840)
-        self.assertEqual(c['parameters'],dict(N=10,N_A=20,p_mut=.35,rho=.95,T_coop=3))
+        self.assertEqual(len(f.tasks(c,c['run_algorithms'])),4800)
+        self.assertEqual(c['parameters'],dict(N=100,p_c=.60,p_m=.50,rho_LS=.10,B_LS=2,T_stag=3))
         self.assertEqual(c['checkpoints'],list(range(2000,40001,2000)))
         code="from experiments import run_formal_comparison as f; import sys; f.setup(); assert not any(k.startswith('src.algorithms') for k in sys.modules)"
         subprocess.run([sys.executable,'-c',code],cwd=f.ROOT,check=True)

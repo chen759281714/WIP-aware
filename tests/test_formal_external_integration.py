@@ -22,7 +22,7 @@ class IntegrationTests(unittest.TestCase):
             'mpmoga':dict(makespan_population_size=3,shortage_population_size=3,archive_size=8,crossover_probability=.9,mutation_probability=.1)}
         cls.patches=[patch.object(f,k,v) for k,v in dict(
             SELECTED_INSTANCES=['WIPHFSP_S1_P1_B1','WIPHFSP_S4_P2_B3'],SEEDS=[10],
-            SELECTED_ALGORITHMS=list(f.REGISTRY),ANALYSIS_ALGORITHMS=None,EXTERNAL_PARAMETERS=cls.params,
+            SELECTED_ALGORITHMS=list(f.EXTERNAL_REGISTRY),ANALYSIS_ALGORITHMS=None,EXTERNAL_PARAMETERS=cls.params,
             PROPOSED_PARAMS=dict(N=2,N_A=4),FE_MAX=43,CONVERGENCE_INTERVAL_FE=12,
             RESULTS_DIR=str(cls.root/'single'),USE_MULTIPROCESSING=False,MAKE_FIGURES=False).items()]
         for p in cls.patches:p.start()
@@ -35,7 +35,7 @@ class IntegrationTests(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_saved_native_and_snapshots(self):
-        for task in f.tasks(self.config,list(f.REGISTRY)):
+        for task in f.tasks(self.config,list(f.EXTERNAL_REGISTRY)):
             r=f.load_record(task,self.config)
             self.assertEqual(r['actual_fe'],43)
             self.assertEqual([s['fe'] for s in r['convergence']],[12,24,36,43])
@@ -50,7 +50,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(len(rows),8)
         bounds=json.loads((folder/'normalization_bounds.json').read_text())
         self.assertEqual(len(bounds),2)
-        self.assertEqual(set(r['algorithm'] for r in rows),set(f.REGISTRY))
+        self.assertEqual(set(r['algorithm'] for r in rows),set(f.EXTERNAL_REGISTRY))
 
     def test_spawn_resume_and_reproducibility(self):
         config=copy.deepcopy(self.config);config['output']=str(self.root/'spawn')
@@ -94,7 +94,7 @@ class IntegrationTests(unittest.TestCase):
         if not (root/'config.json').exists():self.skipTest('本地无历史正式记录')
         c=json.loads((root/'config.json').read_text())
         c.update(output=str(root),instance_dir=str(f.ROOT/'data/final_benchmark/instances'))
-        self.assertEqual(set(c['run_algorithms']), set(f.REGISTRY))
+        self.assertEqual(set(c['run_algorithms']), set(f.EXTERNAL_REGISTRY))
         for alg in c['run_algorithms']:
             t=dict(algorithm=alg,instance=c['instances'][0],seed=c['seeds'][0])
             # 旧原始记录仍须通过原 P0 源码身份和完整校验，但不得作为 P1 复用。
